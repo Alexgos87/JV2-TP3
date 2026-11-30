@@ -4,7 +4,8 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Road
+  - CamPlayer1
+  - CamPlayer2
   layers:
   - Default
   - TransparentFX
