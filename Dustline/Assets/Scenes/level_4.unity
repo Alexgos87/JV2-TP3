@@ -406,23 +406,23 @@ MonoBehaviour:
   - m_EditModeType: 1
     m_Knots:
     - Position:
-        x: 0
-        y: -2.019989
-        z: 0
+        x: -10.369995
+        y: -2.0099945
+        z: -3.9399414
       TangentIn:
         x: -0
         y: -0
-        z: -3.6157038
+        z: -2.617336
       TangentOut:
         x: 0
         y: 0
-        z: 3.6157038
+        z: 2.617336
       Rotation:
         value:
-          x: -0.015352745
-          y: -0.70144105
-          z: 0.006920989
-          w: 0.7125286
+          x: -0.01564395
+          y: -0.6432651
+          z: 0.005845536
+          w: 0.7654613
     - Position:
         x: -36.150024
         y: -1.5799866
@@ -430,17 +430,17 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -12.164287
+        z: -9.391138
       TangentOut:
         x: 0
         y: 0
-        z: 12.546906
+        z: 11.385049
       Rotation:
         value:
-          x: 0.0038395948
-          y: 0.7398342
-          z: 0.0008224684
-          w: -0.6727777
+          x: 0.004469654
+          y: 0.7128078
+          z: 0.0016546252
+          w: -0.7013432
     - Position:
         x: -73.81
         y: -1.5599976
@@ -1276,17 +1276,35 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -2.4228299
+        z: -5.716082
       TangentOut:
         x: 0
         y: 0
-        z: 2.4228299
+        z: 3.1308208
       Rotation:
         value:
-          x: -0.00833446
-          y: 0.805434
-          z: -0.01048715
-          w: 0.59253407
+          x: 0.0020790016
+          y: 0.8054749
+          z: -0.0028257277
+          w: 0.5926195
+    - Position:
+        x: 317.43896
+        y: -6.3609924
+        z: -275.94305
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.726846
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.726846
+      Rotation:
+        value:
+          x: 0.002078917
+          y: 0.8054756
+          z: -0.0028255992
+          w: 0.5926186
     m_MetaData:
     - Mode: 0
       Tension: 0.5
@@ -1381,6 +1399,8 @@ MonoBehaviour:
     - Mode: 0
       Tension: 0.5
     - Mode: 4
+      Tension: 0.5
+    - Mode: 0
       Tension: 0.5
     - Mode: 0
       Tension: 0.5
