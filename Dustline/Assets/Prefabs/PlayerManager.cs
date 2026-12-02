@@ -1,55 +1,52 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class PlayerManager : MonoBehaviour
 {
     [Header("Joueur 1")]
-    public GameObject voiture1;
+    public GameObject PlayerOne;
     public Camera camera1;
 
     [Header("Joueur 2")]
-    public GameObject voiture2;
+    [FormerlySerializedAs("PlayerTow")]
+    public GameObject PlayerTwo;
     public Camera camera2;
 
-    void Start()
+    [Header("Paramètres")]
+    public bool TwoPlayers = false;
+    public Vector3 PlayerSpawnPoint;
+    public Vector3 PlayerRespawnPoint;
+
+    private void Awake()
+    {
+        // J2 est maintenant le joueur toujours actif, J1 devient optionnel
+        PlayerTwo.SetActive(true);
+        PlayerOne.SetActive(TwoPlayers);
+    }
+
+    private void Start()
     {
         UpdateLayout();
     }
 
-    void Update()
+    private void UpdateLayout()
     {
-        if (Keyboard.current == null) return;
-
-        // Touches de test : F1 / F2 pour activer/désactiver
-        if (Keyboard.current.f1Key.wasPressedThisFrame)
-        {
-            voiture1.SetActive(!voiture1.activeSelf);
-            UpdateLayout();
-        }
-        if (Keyboard.current.f2Key.wasPressedThisFrame)
-        {
-            voiture2.SetActive(!voiture2.activeSelf);
-            UpdateLayout();
-        }
-    }
-
-    void UpdateLayout()
-    {
-        bool j1 = voiture1.activeSelf;
-        bool j2 = voiture2.activeSelf;
+        bool j1 = PlayerOne.activeSelf;
+        bool j2 = PlayerTwo.activeSelf;
 
         if (j1 && j2)
         {
-            camera1.rect = new Rect(0f, 0f, 0.5f, 1f);
-            camera2.rect = new Rect(0.5f, 0f, 0.5f, 1f);
-        }
-        else if (j1)
-        {
-            camera1.rect = new Rect(0f, 0f, 1f, 1f);
+            camera2.rect = new Rect(0f, 0f, 0.5f, 1f);   // J2 à gauche
+            camera1.rect = new Rect(0.5f, 0f, 0.5f, 1f); // J1 à droite
         }
         else if (j2)
         {
             camera2.rect = new Rect(0f, 0f, 1f, 1f);
+        }
+        else if (j1)
+        {
+            camera1.rect = new Rect(0f, 0f, 1f, 1f);
         }
     }
 }
