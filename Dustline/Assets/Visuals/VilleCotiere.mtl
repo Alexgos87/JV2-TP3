@@ -414,3 +414,67 @@ Ns 0
 d 1
 illum 1
 
+newmtl Crate
+Ka 0.620 0.450 0.260
+Kd 0.620 0.450 0.260
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl Tire
+Ka 0.120 0.120 0.120
+Kd 0.120 0.120 0.120
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl Car_Red
+Ka 0.800 0.180 0.160
+Kd 0.800 0.180 0.160
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl Car_Blue
+Ka 0.200 0.380 0.700
+Kd 0.200 0.380 0.700
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl Car_White
+Ka 0.920 0.920 0.920
+Kd 0.920 0.920 0.920
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl Car_Yellow
+Ka 0.950 0.780 0.220
+Kd 0.950 0.780 0.220
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl Car_Green
+Ka 0.250 0.500 0.350
+Kd 0.250 0.500 0.350
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl Car_Gray
+Ka 0.450 0.460 0.480
+Kd 0.450 0.460 0.480
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
