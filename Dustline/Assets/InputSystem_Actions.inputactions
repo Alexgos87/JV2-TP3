@@ -60,6 +60,9 @@
                     "name": "brake_player2",
                     "type": "Button",
                     "id": "3db7a310-6300-4bac-a91a-3a834214463d",
+                    "name": "respawn",
+                    "type": "Button",
+                    "id": "668ae265-be3b-4d62-9488-d94a468ecd7a",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -329,6 +332,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "brake_player2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d4134b62-3990-42ec-b3c7-b53909ff4599",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "respawn",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
