@@ -60,9 +60,36 @@
                     "name": "brake_player2",
                     "type": "Button",
                     "id": "3db7a310-6300-4bac-a91a-3a834214463d",
-                    "name": "respawn",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Respawn_player1",
                     "type": "Button",
-                    "id": "668ae265-be3b-4d62-9488-d94a468ecd7a",
+                    "id": "fbf4219f-4a48-4246-9646-a814e441db7f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Respawn_player2",
+                    "type": "Button",
+                    "id": "7a61fd4c-3ed1-4487-a7a8-30e9c27b432e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Replay",
+                    "type": "Button",
+                    "id": "1d8be511-097c-437e-8812-f1dcdfe3c5cc",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -343,6 +370,72 @@
                     "processors": "",
                     "groups": "",
                     "action": "respawn",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6ce83160-5708-4632-b45c-7440072b0da3",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Respawn_player1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1f3e1e99-4d2c-4f7d-86c2-a74d2bb6a111",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Respawn_player1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f4c67a56-6e18-4e0e-bec0-b301044ff347",
+                    "path": "<Keyboard>/l",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Respawn_player2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d3b6e85d-c899-435f-87d7-502e9ece19ef",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Respawn_player2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "cc6256ca-f09c-4f4e-904b-2cc4aff80eb3",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Replay",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a7764c40-6d13-4788-9022-9b083cc822c2",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Replay",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
