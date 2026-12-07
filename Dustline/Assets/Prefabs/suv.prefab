@@ -314,7 +314,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 858517b27b75ed74d8444aa33c2c2074, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarRespawn
-  respawnKey: {fileID: -2497272749151819414, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  respawnKey: {fileID: -3922813778631675222, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &3177360132267151331
 GameObject:
   m_ObjectHideFlags: 0
@@ -490,8 +490,6 @@ Transform:
   - {fileID: 6491176200719860975}
   - {fileID: 4284922541638515958}
   - {fileID: 6455468935461560363}
-  - {fileID: 9181856944642130270}
-  - {fileID: 6219697695758999555}
   m_Father: {fileID: 3134479351522865494}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4415214520354820100
