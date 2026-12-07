@@ -1499,6 +1499,10 @@ PrefabInstance:
       value: 60.000004
       objectReference: {fileID: 0}
     - target: {fileID: 6832579648179766013, guid: 18d12e842c27f7b4a97d47c237a3035c, type: 3}
+      propertyPath: tireTrail
+      value: 
+      objectReference: {fileID: 4356990653465151014, guid: c59c468c1ba7dd349a6e65a23c21d559, type: 3}
+    - target: {fileID: 6832579648179766013, guid: 18d12e842c27f7b4a97d47c237a3035c, type: 3}
       propertyPath: forwardStiffness
       value: 1
       objectReference: {fileID: 0}

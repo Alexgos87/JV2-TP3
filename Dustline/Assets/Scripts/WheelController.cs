@@ -45,6 +45,14 @@ public class WheelController : MonoBehaviour
     private float currentTurnAngle = 0f;
     private float currentThrottle = 0f;
 
+
+    [Header("Traces de pneus")]
+    public GameObject tireTrail;
+    [SerializeField] private float trailSlip = 0.4f;
+    [SerializeField] private float trailHeight = 0.02f;
+
+    private WheelCollider[] wheels;
+    private TrailRenderer[] trails;
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -54,6 +62,10 @@ public class WheelController : MonoBehaviour
         SetFriction(frontLeft);
         SetFriction(backRight);
         SetFriction(backLeft);
+
+
+        CreateTrails();
+
     }
 
     private void OnEnable()
@@ -109,12 +121,46 @@ public class WheelController : MonoBehaviour
         frontRight.steerAngle = currentTurnAngle;
     }
 
+    private void CreateTrails()
+    {
+        wheels = new[] { frontRight, frontLeft, backRight, backLeft };
+        trails = new TrailRenderer[wheels.Length];
+        if (tireTrail == null) return;
+
+        for (int i = 0; i < wheels.Length; i++)
+        {
+            GameObject trail = Instantiate(tireTrail, wheels[i].transform.position,
+                transform.rotation * Quaternion.Euler(90f, 0f, 0f), wheels[i].transform);
+            trails[i] = trail.GetComponent<TrailRenderer>();
+            if (trails[i] == null) continue;
+
+            trails[i].alignment = LineAlignment.TransformZ;
+            trails[i].emitting = false;
+        }
+    }
+    private void UpdateTrails()
+    {
+        for (int i = 0; i < wheels.Length; i++)
+        {
+            if (trails[i] == null) continue;
+
+            bool slipping = false;
+            if (wheels[i].GetGroundHit(out WheelHit hit))
+            {
+                trails[i].transform.position = hit.point + hit.normal * trailHeight;
+                slipping = Mathf.Abs(hit.forwardSlip) + Mathf.Abs(hit.sidewaysSlip) > trailSlip;
+            }
+            trails[i].emitting = slipping;
+        }
+    }
     private void Update()
     {
         UpdateWheel(frontLeft, frontLeftTransform);
         UpdateWheel(frontRight, frontRightTransform);
         UpdateWheel(backLeft, backLeftTransform);
         UpdateWheel(backRight, backRightTransform);
+
+        UpdateTrails();
     }
 
     private void SetFriction(WheelCollider col)
