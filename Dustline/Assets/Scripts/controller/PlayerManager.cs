@@ -5,28 +5,33 @@ using UnityEngine.Serialization;
 public class PlayerManager : MonoBehaviour
 {
     [Header("Joueur 1")]
-    public GameObject PlayerOne;
-    public Camera camera1;
+    [SerializeField] private GameObject PlayerOne;
+    [SerializeField] private Camera camera1;
 
     [Header("Joueur 2")]
     [FormerlySerializedAs("PlayerTow")]
-    public GameObject PlayerTwo;
-    public Camera camera2;
+    [SerializeField] private GameObject PlayerTwo;
+    [SerializeField] private Camera camera2;
 
     [Header("Paramètres")]
-    public bool TwoPlayers = false;
-    public Vector3 PlayerSpawnPoint;
-    public Vector3 PlayerRespawnPoint;
+    [SerializeField] private bool TowPlayers = false;
+    [SerializeField] private Vector3 PlayerSpawnPoint;
+    [SerializeField] private Vector3 PlayerRespawnPoint;
 
     private void Awake()
     {
-        // J2 est maintenant le joueur toujours actif, J1 devient optionnel
-        PlayerTwo.SetActive(true);
-        PlayerOne.SetActive(TwoPlayers);
+        TowPlayers = Finder.AppController.twoPlayers;
+        SetTwoPlayers();
     }
 
     private void Start()
     {
+        UpdateLayout();
+    }
+
+    public void SetTwoPlayers()
+    {
+        PlayerOne.SetActive(TowPlayers);
         UpdateLayout();
     }
 
