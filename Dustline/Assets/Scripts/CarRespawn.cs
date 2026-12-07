@@ -6,15 +6,13 @@ public class CarRespawn : MonoBehaviour
     [SerializeField] private InputActionReference respawnKey;
 
     private Rigidbody rb;
-    private Transform lastCheckpoint;
+    private Transform respawnPoint;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
-
-        lastCheckpoint = new GameObject("StartPoint").transform;
-        lastCheckpoint.position = transform.position;
-        lastCheckpoint.rotation = transform.rotation;
+        respawnPoint = new GameObject("RespawnPoint").transform;
+        SaveRespawnPoint();
     }
 
     private void OnEnable()
@@ -35,9 +33,11 @@ public class CarRespawn : MonoBehaviour
         }
     }
 
-    public void SetCheckpoint(Transform checkpoint)
+    public void SaveRespawnPoint()
     {
-        lastCheckpoint = checkpoint;
+        respawnPoint.position = transform.position;
+        //claude pour pas avoir la voiture penché au respawn
+        respawnPoint.rotation = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
     }
 
     public void ResetPosition()
@@ -45,7 +45,7 @@ public class CarRespawn : MonoBehaviour
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
-        transform.position = lastCheckpoint.position;
-        transform.rotation = lastCheckpoint.rotation;
+        transform.position = respawnPoint.position;
+        transform.rotation = respawnPoint.rotation;
     }
 }
