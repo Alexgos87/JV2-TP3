@@ -6,6 +6,7 @@ TagManager:
   tags:
   - CamPlayer1
   - CamPlayer2
+  - AppController
   layers:
   - Default
   - TransparentFX
