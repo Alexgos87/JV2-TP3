@@ -1871,18 +1871,45 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3532704253744080825, guid: dbb06c2c318f2db42930d2008f6d8e7d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2320542311849357915}
   m_SourcePrefab: {fileID: 100100000, guid: dbb06c2c318f2db42930d2008f6d8e7d, type: 3}
 --- !u!1 &2320542311849357910 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3532704253744080825, guid: dbb06c2c318f2db42930d2008f6d8e7d, type: 3}
   m_PrefabInstance: {fileID: 1313565393192859564}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2320542311849357915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2320542311849357910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc83f28f45dee2d4dbc6734957e6492d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
 --- !u!1 &2320542313381708633 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6449468368303165871, guid: c61dee41a7bce494fa77f0ae4bd1288c, type: 3}
   m_PrefabInstance: {fileID: 7321249352258458325}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2320542313381708638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2320542313381708633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc83f28f45dee2d4dbc6734957e6492d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
 --- !u!20 &5359792282485056627 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 5376016070268218998, guid: c61dee41a7bce494fa77f0ae4bd1288c, type: 3}
@@ -1983,7 +2010,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6449468368303165871, guid: c61dee41a7bce494fa77f0ae4bd1288c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2320542313381708638}
   m_SourcePrefab: {fileID: 100100000, guid: c61dee41a7bce494fa77f0ae4bd1288c, type: 3}
 --- !u!1001 &8740007621083977658
 PrefabInstance:
