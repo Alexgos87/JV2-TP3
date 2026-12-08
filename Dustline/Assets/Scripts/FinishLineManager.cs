@@ -2,18 +2,39 @@ using UnityEngine;
 
 public class FinishLineManager : MonoBehaviour
 {
-    [SerializeField] private int checkpointNumberRequired = 0;
-    [SerializeField] private int nbPlayersRequired = 2;
+    [SerializeField] private int checkpointNumberRequired;
+    [SerializeField] private int nbPlayerCross = 0;
+
+    private void Awake()
+    {
+        nbPlayerCross = 0;    
+    }
+
     private void OnTriggerEnter(Collider other)
     {
+        // collison
         if (other.CompareTag("Player"))
         {
+            // comvert in player
             var player = other.GetComponent<Player>();
+
+            //look if player has cross enough check point to fini the race
             if (player.getCheckpointCross() >= checkpointNumberRequired)
             {
-                if(Finder.AppController != null && Finder.AppController.twoPlayers)
-                    if(Finder.AppController.player1.getCheckpointCross() >= checkpointNumberRequired && Finder.AppController.player2.getCheckpointCross() >= checkpointNumberRequired)
-                        Finder.AppController.loadNextLevel();
+                // look if it is a tow player race
+                if (Finder.AppController.twoPlayers)
+                {
+                    player.enabled = false;
+                    nbPlayerCross++;
+                    if (nbPlayerCross >= 2)
+                    {
+                        Finder.AppController.twoPlayers = false;
+                    }
+                }
+                else
+                {
+                    Finder.AppController.loadNextLevel();
+                }
             }
         }
     }

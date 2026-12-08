@@ -11,13 +11,14 @@ public class Checkpoint : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        var car = other.GetComponent<CarRespawn>();
+        var car = other.GetComponent<Player>();
         if (car == null)
         {
             return;
         }
 
         car.SetCheckpoint(transform);
+        car.IncrementCheckpoint();
         meshRenderer.enabled = false;
     }
 }
