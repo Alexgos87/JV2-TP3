@@ -14,13 +14,13 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] private Camera camera2;
 
     [Header("Paramètres")]
-    [SerializeField] private bool TowPlayers = false;
+    [SerializeField] private bool TwoPlayers = false;
     [SerializeField] private Vector3 PlayerSpawnPoint;
     [SerializeField] private Vector3 PlayerRespawnPoint;
 
     private void Awake()
     {
-        TowPlayers = Finder.AppController.twoPlayers;
+        TwoPlayers = Finder.AppController.twoPlayers;
         SetTwoPlayers();
     }
 
@@ -31,7 +31,7 @@ public class PlayerManager : MonoBehaviour
 
     public void SetTwoPlayers()
     {
-        PlayerOne.SetActive(TowPlayers);
+        PlayerOne.SetActive(TwoPlayers);
         UpdateLayout();
     }
 
