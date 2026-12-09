@@ -1421,7 +1421,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3134479351522865494, guid: 18d12e842c27f7b4a97d47c237a3035c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 915020733}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2320542313423662060, guid: 18d12e842c27f7b4a97d47c237a3035c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1381299952}
   m_SourcePrefab: {fileID: 100100000, guid: 18d12e842c27f7b4a97d47c237a3035c, type: 3}
 --- !u!1001 &504465376
 PrefabInstance:
@@ -3213,11 +3216,31 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3103f959aeb70724db0c811969ccb60c, type: 3}
+--- !u!1 &1381299946 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2320542313423662060, guid: 18d12e842c27f7b4a97d47c237a3035c, type: 3}
+  m_PrefabInstance: {fileID: 476164086}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1381299951 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3134479351522865494, guid: 18d12e842c27f7b4a97d47c237a3035c, type: 3}
   m_PrefabInstance: {fileID: 476164086}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1381299952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1381299946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc83f28f45dee2d4dbc6734957e6492d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  checkpointCross: 0
+  respawnKey: {fileID: 6968845259579326084, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  resetKey: {fileID: -3420968054451776362, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1001 &1397559929
 PrefabInstance:
   m_ObjectHideFlags: 0
