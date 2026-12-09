@@ -1,51 +1,51 @@
-using UnityEngine;
-using UnityEngine.InputSystem;
+//using UnityEngine;
+//using UnityEngine.InputSystem;
 
-public class CarRespawn : MonoBehaviour
-{
-    [SerializeField] private InputActionReference respawnKey;
+//public class CarRespawn : MonoBehaviour
+//{
+//    [SerializeField] private InputActionReference respawnKey;
 
-    private Rigidbody rb;
-    private Transform respawnPoint;
+//    private Rigidbody rb;
+//    private Transform lastCheckpoint;
 
-    private void Start()
-    {
-        rb = GetComponent<Rigidbody>();
-        respawnPoint = new GameObject("RespawnPoint").transform;
-        SaveRespawnPoint();
-    }
+//    private void Start()
+//    {
+//        rb = GetComponent<Rigidbody>();
 
-    private void OnEnable()
-    {
-        respawnKey.action.Enable();
-    }
+//        lastCheckpoint = new GameObject("StartPoint").transform;
+//        lastCheckpoint.position = transform.position;
+//        lastCheckpoint.rotation = transform.rotation;
+//    }
 
-    private void OnDisable()
-    {
-        respawnKey.action.Disable();
-    }
+//    private void OnEnable()
+//    {
+//        respawnKey.action.Enable();
+//    }
 
-    private void Update()
-    {
-        if (respawnKey.action.WasPressedThisFrame())
-        {
-            ResetPosition();
-        }
-    }
+//    private void OnDisable()
+//    {
+//        respawnKey.action.Disable();
+//    }
 
-    public void SaveRespawnPoint()
-    {
-        respawnPoint.position = transform.position;
-        //claude pour pas avoir la voiture penché au respawn
-        respawnPoint.rotation = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
-    }
+//    private void Update()
+//    {
+//        if (respawnKey.action.WasPressedThisFrame())
+//        {
+//            ResetPosition();
+//        }
+//    }
 
-    public void ResetPosition()
-    {
-        rb.linearVelocity = Vector3.zero;
-        rb.angularVelocity = Vector3.zero;
+//    public void SetCheckpoint(Transform checkpoint)
+//    {
+//        lastCheckpoint = checkpoint;
+//    }
 
-        transform.position = respawnPoint.position;
-        transform.rotation = respawnPoint.rotation;
-    }
-}
+//    public void ResetPosition()
+//    {
+//        rb.linearVelocity = Vector3.zero;
+//        rb.angularVelocity = Vector3.zero;
+
+//        transform.position = lastCheckpoint.position;
+//        transform.rotation = lastCheckpoint.rotation;
+//    }
+//}

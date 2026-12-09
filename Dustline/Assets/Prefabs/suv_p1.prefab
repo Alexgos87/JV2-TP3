@@ -661,11 +661,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 549148102955308851}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 98, y: 76}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 104, y: 0}
   m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &4422858869724733507
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -940,6 +940,7 @@ GameObject:
   - component: {fileID: 7043519078642526137}
   - component: {fileID: 7219341960718503988}
   - component: {fileID: 7298753559675601870}
+  - component: {fileID: 5369603103411227568}
   m_Layer: 0
   m_Name: suv_p1
   m_TagString: Player
@@ -965,6 +966,7 @@ Transform:
   - {fileID: 7268871480738963904}
   - {fileID: 2374416867549266767}
   - {fileID: 549148102955308851}
+  - {fileID: 7541890322267049764}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &7043519078642526137
@@ -1049,6 +1051,24 @@ MonoBehaviour:
   throttleRampSpeed: 2
   maxSlip: 0.4
   centerOfMassOffset: {x: 0, y: -0.6, z: 0}
+  tireTrail: {fileID: 0}
+  trailSlip: 0.4
+  trailHeight: 0.02
+--- !u!114 &5369603103411227568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6449468368303165871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc83f28f45dee2d4dbc6734957e6492d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  checkpointCross: 0
+  respawnKey: {fileID: 0}
+  resetKey: {fileID: 0}
 --- !u!1 &6914048039592709210
 GameObject:
   m_ObjectHideFlags: 0
@@ -1139,6 +1159,53 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &6972275277221972992
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7541890322267049764}
+  - component: {fileID: 7702609340286469874}
+  m_Layer: 0
+  m_Name: playerController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7541890322267049764
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6972275277221972992}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6742548622686389090}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7702609340286469874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6972275277221972992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc83f28f45dee2d4dbc6734957e6492d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  checkpointCross: 0
+  respawnKey: {fileID: -3922813778631675222, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  resetKey: {fileID: 6968845259579326084, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &7656094943857715931
 GameObject:
   m_ObjectHideFlags: 0

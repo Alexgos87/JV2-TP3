@@ -12,7 +12,7 @@ public class ButtonController : MonoBehaviour
     
     public void onButtonLeaveClick()
     {
-        Application.Quit();
+        appController.Exit();
     }
 
     public void onButtonStartClick()

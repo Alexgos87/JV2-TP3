@@ -795,6 +795,9 @@ MonoBehaviour:
   throttleRampSpeed: 2
   maxSlip: 0.4
   centerOfMassOffset: {x: 0, y: -0.6, z: 0}
+  tireTrail: {fileID: 0}
+  trailSlip: 0.4
+  trailHeight: 0.02
 --- !u!1 &4327608067675162777
 GameObject:
   m_ObjectHideFlags: 0
@@ -952,11 +955,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5045899180414814443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -424.2, y: 77.2}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 1}
 --- !u!222 &1330681017426400934
 CanvasRenderer:
   m_ObjectHideFlags: 0
