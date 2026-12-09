@@ -194,6 +194,7 @@ GameObject:
   - component: {fileID: 7842204033301740659}
   - component: {fileID: 6832579648179766013}
   - component: {fileID: 766014347340572467}
+  - component: {fileID: 5127276715660284006}
   m_Layer: 0
   m_Name: suv
   m_TagString: Player
@@ -354,6 +355,23 @@ MonoBehaviour:
   checkpointCross: 0
   respawnKey: {fileID: -3922813778631675222, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   resetKey: {fileID: -3420968054451776362, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!114 &5127276715660284006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2320542313423662060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4b96a7aab4de4478b849b603af86e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EngineSound
+  volume: 0.2
+  minPitch: 1
+  maxPitch: 1.5
+  maxPitchVelocity: 10
+  engineClip: {fileID: 8300000, guid: e7a710f6c5582754c93e09700c6496a0, type: 3}
 --- !u!1 &3177360132267151331
 GameObject:
   m_ObjectHideFlags: 0
