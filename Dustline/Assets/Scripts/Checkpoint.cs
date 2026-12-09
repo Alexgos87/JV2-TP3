@@ -17,7 +17,7 @@ public class Checkpoint : MonoBehaviour
             return;
         }
 
-        car.SetCheckpoint(transform);
+        car.SaveCheckpoint();
         car.IncrementCheckpoint();
         meshRenderer.enabled = false;
     }

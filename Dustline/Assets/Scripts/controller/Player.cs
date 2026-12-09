@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-    [Header("Respawn Setting")] 
+    [Header("Respawn Setting")]
     [SerializeField] private int checkpointCross;
 
     [SerializeField] private InputActionReference respawnKey;
@@ -11,17 +11,20 @@ public class Player : MonoBehaviour
 
     private Rigidbody rb;
     private Transform lastCheckpoint;
-    private Transform SpawnSpoint;
+    private Transform spawnPoint;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
         checkpointCross = 0;
-        lastCheckpoint = new GameObject("StartPoint").transform;
-        lastCheckpoint.position = transform.position;
-        lastCheckpoint.rotation = transform.rotation;
-        SpawnSpoint.position = rb.position;
-        SpawnSpoint.rotation = rb.rotation;
+
+        spawnPoint = new GameObject("SpawnPoint").transform;
+        spawnPoint.position = transform.position;
+        spawnPoint.rotation = transform.rotation;
+
+        lastCheckpoint = new GameObject("LastCheckpoint").transform;
+        lastCheckpoint.position = spawnPoint.position;
+        lastCheckpoint.rotation = spawnPoint.rotation;
     }
 
     private void OnEnable()
@@ -45,32 +48,36 @@ public class Player : MonoBehaviour
 
         if (resetKey.action.WasPressedThisFrame())
         {
-            resetRace();
-            checkpointCross = 0;
+            ResetRace();
         }
     }
 
-    public void SetCheckpoint(Transform checkpoint)
+    public void SaveCheckpoint()
     {
-        lastCheckpoint = checkpoint;
+        lastCheckpoint.position = transform.position;
+        lastCheckpoint.rotation = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
     }
 
     public void ResetPosition()
     {
-        rb.linearVelocity = Vector3.zero;
-        rb.angularVelocity = Vector3.zero;
-
-        transform.position = lastCheckpoint.position;
-        transform.rotation = lastCheckpoint.rotation;
+        MoveTo(lastCheckpoint);
     }
 
-    private void resetRace()
+    private void ResetRace()
+    {
+        checkpointCross = 0;
+        lastCheckpoint.position = spawnPoint.position;
+        lastCheckpoint.rotation = spawnPoint.rotation;
+        MoveTo(spawnPoint);
+    }
+
+    private void MoveTo(Transform point)
     {
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
-        transform.position = SpawnSpoint.position;
-        transform.rotation = SpawnSpoint.rotation;
+        transform.position = point.position;
+        transform.rotation = point.rotation;
     }
 
     public void IncrementCheckpoint()

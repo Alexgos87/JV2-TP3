@@ -26,7 +26,7 @@ public class AppController : MonoBehaviour
     private void Start()
     {
         if (!SceneManager.GetSceneByName("intro").isLoaded)
-            LoadMainMenu();
+            loadNextLevel();
     }
 
     private void LoadMainMenu()
@@ -48,7 +48,7 @@ public class AppController : MonoBehaviour
             actualLevel = 0;
         }
             
-        Load("Level_" + 4);
+        Load("MapSceneCotiere");
     }
 
     public void Load(string sceneName)
