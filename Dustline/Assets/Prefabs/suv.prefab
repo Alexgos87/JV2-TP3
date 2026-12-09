@@ -403,7 +403,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stopwatch
   stopwatchText: {fileID: 7512574376820333529}
-  startOnAwake: 1
+  startOnAwake: 0
 --- !u!1 &3177360132267151331
 GameObject:
   m_ObjectHideFlags: 0
