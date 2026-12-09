@@ -4,7 +4,14 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody))]
 public class WheelController : MonoBehaviour
 {
+    public enum PlayerIndex
+    {
+        Player1,
+        Player2
+    }
+
     [Header("Input")]
+    [SerializeField] private PlayerIndex player = PlayerIndex.Player1;
     [SerializeField] private InputActionReference throttleAction;
     [SerializeField] private InputActionReference steerAction;
     [SerializeField] private InputActionReference brakeAction;
@@ -65,6 +72,76 @@ public class WheelController : MonoBehaviour
     private WheelCollider[] wheels;
     private TrailRenderer[] trails;
 
+    public void SetPlayer(PlayerIndex playerIndex)
+    {
+        player = playerIndex;
+
+        if (isActiveAndEnabled)
+        {
+            EnableActions();
+        }
+    }
+
+    private InputAction GetThrottleAction()
+    {
+        return FindAction(
+            player == PlayerIndex.Player1 ? "Throttle_player1" : "Throttle_player2",
+            throttleAction);
+    }
+
+    private InputAction GetSteerAction()
+    {
+        return FindAction(
+            player == PlayerIndex.Player1 ? "Steer_player1" : "Steer_player2",
+            steerAction);
+    }
+
+    private InputAction GetBrakeAction()
+    {
+        return FindAction(
+            player == PlayerIndex.Player1 ? "brake_player1" : "brake_player2",
+            brakeAction);
+    }
+
+    private static InputAction FindAction(string actionName, InputActionReference fallback)
+    {
+        if (fallback != null)
+        {
+            InputActionMap map = fallback.action.actionMap;
+            if (map != null)
+            {
+                InputAction action = map.FindAction(actionName);
+                if (action != null) return action;
+            }
+        }
+
+        return null;
+    }
+
+    private void EnableActions()
+    {
+        EnableAction(GetThrottleAction());
+        EnableAction(GetSteerAction());
+        EnableAction(GetBrakeAction());
+    }
+
+    private void DisableActions()
+    {
+        DisableAction(GetThrottleAction());
+        DisableAction(GetSteerAction());
+        DisableAction(GetBrakeAction());
+    }
+
+    private static void EnableAction(InputAction action)
+    {
+        if (action != null) action.Enable();
+    }
+
+    private static void DisableAction(InputAction action)
+    {
+        if (action != null) action.Disable();
+    }
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -80,23 +157,23 @@ public class WheelController : MonoBehaviour
 
     private void OnEnable()
     {
-        throttleAction.action.Enable();
-        steerAction.action.Enable();
-        brakeAction.action.Enable();
+        EnableActions();
     }
 
     private void OnDisable()
     {
-        throttleAction.action.Disable();
-        steerAction.action.Disable();
-        brakeAction.action.Disable();
+        DisableActions();
     }
 
     private void FixedUpdate()
     {
-        float gas = throttleAction.action.ReadValue<float>();
-        float steerInput = steerAction.action.ReadValue<float>();
-        bool handBrake = brakeAction.action.IsPressed();
+        InputAction throttle = GetThrottleAction();
+        InputAction steer = GetSteerAction();
+        InputAction brake = GetBrakeAction();
+
+        float gas = throttle != null ? throttle.ReadValue<float>() : 0f;
+        float steerInput = steer != null ? steer.ReadValue<float>() : 0f;
+        bool handBrake = brake != null && brake.IsPressed();
 
         Vector3 velocity = rb.linearVelocity;
         float forwardSpeed = Vector3.Dot(velocity, transform.forward);

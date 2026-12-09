@@ -849,7 +849,6 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!114 &1012825363
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1033,6 +1032,11 @@ MonoBehaviour:
   camera1: {fileID: 256429597}
   PlayerTwo: {fileID: 281737986}
   camera2: {fileID: 281737987}
+  cameraOffset: {x: 0, y: 3, z: -6}
+  cameraFollowSmoothTime: 0.15
+  cameraLookAhead: 4
+  cameraLookHeight: 1
+  cameraRotationSpeed: 8
   TwoPlayers: 0
   PlayerSpawnPoint: {x: 0, y: 0, z: 0}
   PlayerRespawnPoint: {x: 0, y: 0, z: 0}

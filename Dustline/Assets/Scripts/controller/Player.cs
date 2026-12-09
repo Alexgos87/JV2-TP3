@@ -3,7 +3,14 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    public enum PlayerIndex
+    {
+        Player1,
+        Player2
+    }
+
     [Header("Respawn Setting")]
+    [SerializeField] private PlayerIndex player = PlayerIndex.Player1;
     [SerializeField] private int checkpointCross;
 
     [SerializeField] private InputActionReference respawnKey;
@@ -29,24 +36,24 @@ public class Player : MonoBehaviour
 
     private void OnEnable()
     {
-        respawnKey.action.Enable();
-        resetKey.action.Enable();
+        EnableActions();
     }
 
     private void OnDisable()
     {
-        respawnKey.action.Disable();
-        resetKey.action.Disable();
+        DisableActions();
     }
 
     private void Update()
     {
-        if (respawnKey.action.WasPressedThisFrame())
+        if (GetRespawnAction() != null &&
+            GetRespawnAction().WasPressedThisFrame())
         {
             ResetPosition();
         }
 
-        if (resetKey.action.WasPressedThisFrame())
+        if (GetResetAction() != null &&
+            GetResetAction().WasPressedThisFrame())
         {
             ResetRace();
         }
@@ -83,6 +90,55 @@ public class Player : MonoBehaviour
     public void IncrementCheckpoint()
     {
         checkpointCross++;
+    }
+
+    public void SetPlayer(PlayerIndex playerIndex)
+    {
+        player = playerIndex;
+
+        if (isActiveAndEnabled)
+        {
+            EnableActions();
+        }
+    }
+
+    private InputAction GetRespawnAction()
+    {
+        return FindAction(
+            player == PlayerIndex.Player1 ? "Respawn_player1" : "Respawn_player2",
+            respawnKey);
+    }
+
+    private InputAction GetResetAction()
+    {
+        return FindAction("Replay", resetKey);
+    }
+
+    private static InputAction FindAction(string actionName, InputActionReference fallback)
+    {
+        if (fallback != null)
+        {
+            InputActionMap map = fallback.action.actionMap;
+            if (map != null)
+            {
+                InputAction action = map.FindAction(actionName);
+                if (action != null) return action;
+            }
+        }
+
+        return null;
+    }
+
+    private void EnableActions()
+    {
+        if (GetRespawnAction() != null) GetRespawnAction().Enable();
+        if (GetResetAction() != null) GetResetAction().Enable();
+    }
+
+    private void DisableActions()
+    {
+        if (GetRespawnAction() != null) GetRespawnAction().Disable();
+        if (GetResetAction() != null) GetResetAction().Disable();
     }
 
     public int getCheckpointCross()
