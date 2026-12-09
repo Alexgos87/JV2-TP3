@@ -35,6 +35,17 @@ public static class Finder
         }
     }
 
+    private static RaceTimes raceTimes;
+    public static RaceTimes RaceTimes
+    {
+        get
+        {
+            if (raceTimes == null)
+                raceTimes = AddOrGetWithTag<RaceTimes>("AppController");
+            return raceTimes;
+        }
+    }
+
     private static T GetWithTag<T>(string tag) where T : class
     {
         var gameObject = GameObject.FindWithTag(tag);
