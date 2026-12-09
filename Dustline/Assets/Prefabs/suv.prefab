@@ -193,10 +193,10 @@ GameObject:
   - component: {fileID: 5569469977389861313}
   - component: {fileID: 7842204033301740659}
   - component: {fileID: 6832579648179766013}
-  - component: {fileID: 3209861539077833254}
+  - component: {fileID: 766014347340572467}
   m_Layer: 0
   m_Name: suv
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -292,17 +292,54 @@ MonoBehaviour:
   backRightTransform: {fileID: 6491176200719860975}
   backLeftTransform: {fileID: 6375390143384413207}
   acceleration: 500
-  reverseAcceleration: 1200
+  maxSpeed: 150
+  maxReverseSpeed: 30
   brakingForce: 300
-  maxTurnAngle: 15
-  steerSmoothing: 5
+  frontBrakeBias: 0.7
   directionChangeSpeed: 0.5
+  steeringCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 35
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 60
+      value: 20
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 150
+      value: 8
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  steerSmoothing: 5
+  countersteer: 1
+  maxSteerAngle: 60
   forwardStiffness: 2
   sidewaysStiffness: 2
-  throttleRampSpeed: 2
-  maxSlip: 0.4
   centerOfMassOffset: {x: 0, y: -0.6, z: 0}
---- !u!114 &3209861539077833254
+  tireTrail: {fileID: 0}
+  trailSlip: 0.4
+  trailHeight: 0.02
+--- !u!114 &766014347340572467
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -311,10 +348,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2320542313423662060}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 858517b27b75ed74d8444aa33c2c2074, type: 3}
+  m_Script: {fileID: 11500000, guid: cc83f28f45dee2d4dbc6734957e6492d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarRespawn
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  checkpointCross: 0
   respawnKey: {fileID: -3922813778631675222, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  resetKey: {fileID: -3420968054451776362, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &3177360132267151331
 GameObject:
   m_ObjectHideFlags: 0
