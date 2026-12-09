@@ -21,38 +21,50 @@ public class WheelController : MonoBehaviour
     [SerializeField] private Transform backRightTransform;
     [SerializeField] private Transform backLeftTransform;
 
-    [Header("Car Settings")]
+    [Header("Moteur")]
     [SerializeField] private float acceleration = 2000f;
-    [SerializeField] private float reverseAcceleration = 1200f;
-    [SerializeField] private float brakingForce = 1500f;
-    [SerializeField] private float maxTurnAngle = 25f;
-    [SerializeField] private float steerSmoothing = 5f;
+    [Tooltip("Vitesse max en km/h")]
+    [SerializeField] private float maxSpeed = 150f;
+    [Tooltip("Vitesse max en reculant, en km/h")]
+    [SerializeField] private float maxReverseSpeed = 30f;
+
+    [Header("Freins")]
+    [SerializeField] private float brakingForce = 3000f;
+    [Tooltip("Part du freinage sur les roues avant (0.7 = 70 %)")]
+    [Range(0f, 1f)]
+    [SerializeField] private float frontBrakeBias = 0.7f;
+    [Tooltip("Vitesse (m/s) sous laquelle on considère la voiture arrêtée pour changer de direction")]
     [SerializeField] private float directionChangeSpeed = 0.5f;
 
-    [Header("Traction")]
+    [Header("Direction")]
+    [Tooltip("Angle de braquage (axe vertical) selon la vitesse en km/h (axe horizontal)")]
+    [SerializeField] private AnimationCurve steeringCurve = new AnimationCurve(
+        new Keyframe(0f, 35f),
+        new Keyframe(60f, 20f),
+        new Keyframe(150f, 8f));
+    [SerializeField] private float steerSmoothing = 8f;
+    [Tooltip("Force du contre-braquage automatique (0 = aucun, 1 = complet)")]
+    [Range(0f, 1f)]
+    [SerializeField] private float countersteer = 1f;
+    [SerializeField] private float maxSteerAngle = 60f;
+
+    [Header("Adhérence")]
     [SerializeField] private float forwardStiffness = 2f;
     [SerializeField] private float sidewaysStiffness = 2f;
-    [SerializeField] private float throttleRampSpeed = 2f;
-    [Tooltip("Patinage max toléré avant de couper le couple")]
-    [SerializeField] private float maxSlip = 0.4f;
 
     [Header("Stabilité")]
     [SerializeField] private Vector3 centerOfMassOffset = new Vector3(0f, -0.5f, 0f);
-
-    private Rigidbody rb;
-    private float currentAcceleration = 0f;
-    private float currentBrakeForce = 0f;
-    private float currentTurnAngle = 0f;
-    private float currentThrottle = 0f;
-
 
     [Header("Traces de pneus")]
     public GameObject tireTrail;
     [SerializeField] private float trailSlip = 0.4f;
     [SerializeField] private float trailHeight = 0.02f;
 
+    private Rigidbody rb;
+    private float currentSteer = 0f;
     private WheelCollider[] wheels;
     private TrailRenderer[] trails;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -63,9 +75,7 @@ public class WheelController : MonoBehaviour
         SetFriction(backRight);
         SetFriction(backLeft);
 
-
         CreateTrails();
-
     }
 
     private void OnEnable()
@@ -84,41 +94,91 @@ public class WheelController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        float throttleInput = throttleAction.action.ReadValue<float>();
-        float steer = steerAction.action.ReadValue<float>();
+        float gas = throttleAction.action.ReadValue<float>();
+        float steerInput = steerAction.action.ReadValue<float>();
         bool handBrake = brakeAction.action.IsPressed();
-        
-        float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
-        
-        bool pressingAgainstMotion =
-            (throttleInput < 0f && forwardSpeed > directionChangeSpeed) ||
-            (throttleInput > 0f && forwardSpeed < -directionChangeSpeed);
 
-        bool braking = handBrake || pressingAgainstMotion;
+        Vector3 velocity = rb.linearVelocity;
+        float forwardSpeed = Vector3.Dot(velocity, transform.forward);
+        float speedKmh = velocity.magnitude * 3.6f;
 
-        if (braking)
+        ApplyBrake(gas, forwardSpeed, handBrake);
+        ApplyMotor(gas, forwardSpeed, handBrake);
+        ApplySteering(steerInput, velocity, speedKmh);
+    }
+
+    private void ApplyBrake(float gas, float forwardSpeed, bool handBrake)
+    {
+        float brakeInput = 0f;
+
+        if ((gas > 0f && forwardSpeed < -directionChangeSpeed) ||
+            (gas < 0f && forwardSpeed > directionChangeSpeed))
         {
-            currentThrottle = 0f;
+            brakeInput = Mathf.Abs(gas);
         }
-        else
+
+        if (handBrake) brakeInput = 1f;
+
+        float front = brakeInput * brakingForce * frontBrakeBias;
+        float back = brakeInput * brakingForce * (1f - frontBrakeBias);
+
+        frontRight.brakeTorque = front;
+        frontLeft.brakeTorque = front;
+        backRight.brakeTorque = back;
+        backLeft.brakeTorque = back;
+    }
+
+    private void ApplyMotor(float gas, float forwardSpeed, bool handBrake)
+    {
+        float torque = acceleration * gas;
+
+        float forwardKmh = forwardSpeed * 3.6f;
+        if (gas > 0f && forwardKmh >= maxSpeed) torque = 0f;
+        if (gas < 0f && -forwardKmh >= maxReverseSpeed) torque = 0f;
+
+        if (handBrake) torque = 0f;
+
+        backRight.motorTorque = torque;
+        backLeft.motorTorque = torque;
+    }
+
+    private void ApplySteering(float steerInput, Vector3 velocity, float speedKmh)
+    {
+        currentSteer = Mathf.Lerp(currentSteer, steerInput, steerSmoothing * Time.fixedDeltaTime);
+
+        float steerAngle = currentSteer * steeringCurve.Evaluate(speedKmh);
+
+        float slipAngle = Vector3.Angle(transform.forward, velocity - transform.forward);
+        if (slipAngle < 120f)
         {
-            currentThrottle = Mathf.MoveTowards(currentThrottle, throttleInput, throttleRampSpeed * Time.fixedDeltaTime);
+            Vector3 flatVelocity = Vector3.ProjectOnPlane(velocity, transform.up);
+            steerAngle += Vector3.SignedAngle(transform.forward, flatVelocity + transform.forward, transform.up) * countersteer;
         }
-        
-        float power = currentThrottle >= 0f ? acceleration : reverseAcceleration;
-        currentAcceleration = power * currentThrottle;
-        backRight.motorTorque = currentAcceleration * TractionFactor(backRight);
-        backLeft.motorTorque = currentAcceleration * TractionFactor(backLeft);
-        
-        currentBrakeForce = braking ? brakingForce : 0f;
-        frontRight.brakeTorque = currentBrakeForce;
-        frontLeft.brakeTorque = currentBrakeForce;
-        backRight.brakeTorque = currentBrakeForce;
-        backLeft.brakeTorque = currentBrakeForce;
-        
-        currentTurnAngle = Mathf.Lerp(currentTurnAngle, maxTurnAngle * steer, steerSmoothing * Time.fixedDeltaTime);
-        frontLeft.steerAngle = currentTurnAngle;
-        frontRight.steerAngle = currentTurnAngle;
+
+        steerAngle = Mathf.Clamp(steerAngle, -maxSteerAngle, maxSteerAngle);
+        frontRight.steerAngle = steerAngle;
+        frontLeft.steerAngle = steerAngle;
+    }
+
+    private void Update()
+    {
+        UpdateWheel(frontLeft, frontLeftTransform);
+        UpdateWheel(frontRight, frontRightTransform);
+        UpdateWheel(backLeft, backLeftTransform);
+        UpdateWheel(backRight, backRightTransform);
+
+        UpdateTrails();
+    }
+
+    private void SetFriction(WheelCollider col)
+    {
+        WheelFrictionCurve forward = col.forwardFriction;
+        forward.stiffness = forwardStiffness;
+        col.forwardFriction = forward;
+
+        WheelFrictionCurve sideways = col.sidewaysFriction;
+        sideways.stiffness = sidewaysStiffness;
+        col.sidewaysFriction = sideways;
     }
 
     private void CreateTrails()
@@ -138,6 +198,7 @@ public class WheelController : MonoBehaviour
             trails[i].emitting = false;
         }
     }
+
     private void UpdateTrails()
     {
         for (int i = 0; i < wheels.Length; i++)
@@ -152,37 +213,6 @@ public class WheelController : MonoBehaviour
             }
             trails[i].emitting = slipping;
         }
-    }
-    private void Update()
-    {
-        UpdateWheel(frontLeft, frontLeftTransform);
-        UpdateWheel(frontRight, frontRightTransform);
-        UpdateWheel(backLeft, backLeftTransform);
-        UpdateWheel(backRight, backRightTransform);
-
-        UpdateTrails();
-    }
-
-    private void SetFriction(WheelCollider col)
-    {
-
-        WheelFrictionCurve forward = col.forwardFriction;
-        forward.stiffness = forwardStiffness;
-        col.forwardFriction = forward;
-
-        WheelFrictionCurve sideways = col.sidewaysFriction;
-        sideways.stiffness = sidewaysStiffness;
-        col.sidewaysFriction = sideways;
-    }
-
-    private float TractionFactor(WheelCollider col)
-    {
-        if (!col.GetGroundHit(out WheelHit hit)) return 1f;
-
-        float slip = Mathf.Abs(hit.forwardSlip);
-        if (slip <= maxSlip) return 1f;
-        
-        return Mathf.Clamp(maxSlip / slip, 0.2f, 1f);
     }
 
     private void UpdateWheel(WheelCollider col, Transform wheel)
