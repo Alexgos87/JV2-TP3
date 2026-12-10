@@ -17,7 +17,10 @@ public class PauseController : MonoBehaviour
             if (isPaused) Resume();
             else Pause();
         }
-        pauseCanvas.SetActive(isPaused);
+        if (pauseCanvas != null)
+        {
+            pauseCanvas.SetActive(isPaused);
+        }
     }
 
     public void Pause()
@@ -41,5 +44,13 @@ public class PauseController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
 
         AppController.Instance.LoadMainMenu();
+    }
+
+    private void Awake()
+    {
+        if (pauseCanvas == null)
+        {
+            Debug.LogError("PauseController : le champ pauseCanvas n'est pas assigné.", this);
+        }
     }
 }

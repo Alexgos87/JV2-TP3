@@ -27,7 +27,9 @@ public class AppController : MonoBehaviour
     private void Start()
     {
         if (!SceneManager.GetSceneByName("intro").isLoaded)
-            loadNextLevel();
+        {
+            LoadMainMenu();
+        }
     }
 
     public void LoadMainMenu()
