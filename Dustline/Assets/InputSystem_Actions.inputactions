@@ -3,7 +3,7 @@
     "name": "InputSystem_Actions",
     "maps": [
         {
-            "name": "Car",
+            "name": "Player",
             "id": "f3930ca6-a88a-4a1b-ac0b-6ab0f713ae6f",
             "actions": [
                 {
@@ -90,6 +90,16 @@
                     "name": "Replay",
                     "type": "Button",
                     "id": "1d8be511-097c-437e-8812-f1dcdfe3c5cc",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "b448ab9a-b4ef-4e4a-8ab0-93b77fb94205",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -436,6 +446,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "Replay",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "65324a62-7670-45ad-97f9-93d39d238028",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "dee756e2-61b7-4019-92a3-87bd999c32c2",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

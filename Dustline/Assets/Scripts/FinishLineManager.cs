@@ -1,41 +1,35 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class FinishLineManager : MonoBehaviour
 {
     [SerializeField] private int checkpointNumberRequired;
-    [SerializeField] private int nbPlayerCross = 0;
 
-    private void Awake()
-    {
-        nbPlayerCross = 0;    
-    }
+    private List<Player> playersFinished = new List<Player>();
+    private bool levelEnding;
 
     private void OnTriggerEnter(Collider other)
     {
-        // collison
-        if (other.CompareTag("Player"))
-        {
-            // comvert in player
-            var player = other.GetComponent<Player>();
+        if (levelEnding) return;
+        if (!other.CompareTag("Player")) return;
 
-            //look if player has cross enough check point to fini the race
-            if (player.getCheckpointCross() >= checkpointNumberRequired)
-            {
-                // look if it is a tow player race
-                if (Finder.AppController.twoPlayers)
-                {
-                    player.enabled = false;
-                    nbPlayerCross++;
-                    if (nbPlayerCross >= 2)
-                    {
-                        Finder.AppController.twoPlayers = false;
-                    }
-                }
-                else
-                {
-                    Finder.AppController.loadNextLevel();
-                }
-            }
+        var player = other.GetComponent<Player>();
+        if (player == null) return;
+        if (player.getCheckpointCross() < checkpointNumberRequired) return;
+        if (playersFinished.Contains(player)) return;
+
+        playersFinished.Add(player);
+
+        int playersNeeded = Finder.AppController.twoPlayers ? 2 : 1;
+
+        if (playersFinished.Count >= playersNeeded)
+        {
+            levelEnding = true;
+            Finder.AppController.loadNextLevel();
+        }
+        else
+        {
+            player.enabled = false;
         }
     }
 }

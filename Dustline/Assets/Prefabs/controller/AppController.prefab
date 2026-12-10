@@ -44,4 +44,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1aa8fe8af8047fe45ae8408e8941746e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AppController
+  twoPlayers: 0
+  levels:
+  - ThomasScene
+  - SceneLogan
+  - MapSceneCotiere
+  - Level_4
   actualLevel: 0
