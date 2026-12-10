@@ -14,5 +14,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/level_4.unity
     guid: 7665e2ab489c1e540b3713503b8170a0
+  - enabled: 1
+    path: Assets/Scenes/SceneLogan.unity
+    guid: 2e0a8fdcaad22a44fba11c293fdc03bb
+  - enabled: 1
+    path: Assets/Scenes/MapSceneCotiere.unity
+    guid: 6d6597b187ae0ae41988bb02ae171d67
+  - enabled: 1
+    path: Assets/Scenes/ThomasScene.unity
+    guid: fa4f05da3a0ff554dafe92879311b421
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
