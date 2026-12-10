@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,6 +13,7 @@ public class Player : MonoBehaviour
     private Rigidbody rb;
     private Transform lastCheckpoint;
     private Transform spawnPoint;
+    private HashSet<Checkpoint> checkpointsPassed = new HashSet<Checkpoint>();
 
     private void Start()
     {
@@ -52,7 +54,16 @@ public class Player : MonoBehaviour
         }
     }
 
-    public void SaveCheckpoint()
+    public bool PassCheckpoint(Checkpoint checkpoint)
+    {
+        if (!checkpointsPassed.Add(checkpoint)) return false;
+
+        checkpointCross = checkpointsPassed.Count;
+        SaveCheckpoint();
+        return true;
+    }
+
+    private void SaveCheckpoint()
     {
         lastCheckpoint.position = transform.position;
         lastCheckpoint.rotation = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
@@ -65,6 +76,7 @@ public class Player : MonoBehaviour
 
     private void ResetRace()
     {
+        checkpointsPassed.Clear();
         checkpointCross = 0;
         lastCheckpoint.position = spawnPoint.position;
         lastCheckpoint.rotation = spawnPoint.rotation;
@@ -78,11 +90,6 @@ public class Player : MonoBehaviour
 
         transform.position = point.position;
         transform.rotation = point.rotation;
-    }
-
-    public void IncrementCheckpoint()
-    {
-        checkpointCross++;
     }
 
     public int getCheckpointCross()
