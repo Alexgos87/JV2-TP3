@@ -1,25 +1,48 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Checkpoint : MonoBehaviour
 {
     private MeshRenderer meshRenderer;
+    private readonly HashSet<Player> playersWhoPassed = new HashSet<Player>();
 
     private void Start()
     {
         meshRenderer = GetComponent<MeshRenderer>();
     }
 
+    [System.Obsolete]
     private void OnTriggerEnter(Collider other)
     {
-        var car = other.GetComponent<Player>();
-        if (car == null)
+        Player car = other.GetComponent<Player>();
+        if (car == null || !car.PassCheckpoint(this))
         {
             return;
         }
 
-        if (car.PassCheckpoint(this))
+        playersWhoPassed.Add(car);
+        UpdateVisibility();
+    }
+
+    [System.Obsolete]
+    private void UpdateVisibility()
+    {
+        Player[] activePlayers = FindObjectsOfType<Player>();
+
+        if (activePlayers.Length == 0 || meshRenderer == null)
         {
-            meshRenderer.enabled = false;
+            return;
         }
+
+        foreach (Player player in activePlayers)
+        {
+            if (!playersWhoPassed.Contains(player))
+            {
+                meshRenderer.enabled = true;
+                return;
+            }
+        }
+
+        meshRenderer.enabled = false;
     }
 }
