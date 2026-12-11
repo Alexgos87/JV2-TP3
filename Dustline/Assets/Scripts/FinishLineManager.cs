@@ -72,4 +72,11 @@ public class FinishLineManager : MonoBehaviour
             player.enabled = false;
         }
     }
+
+    public void ResetForPlayer(Player player)
+    {
+        playersStarted.Remove(player);
+        playersFinished.Remove(player);
+        levelEnding = false;
+    }
 }
