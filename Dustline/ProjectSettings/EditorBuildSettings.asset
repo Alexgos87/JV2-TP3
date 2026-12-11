@@ -24,6 +24,9 @@ EditorBuildSettings:
     path: Assets/Scenes/ThomasScene.unity
     guid: fa4f05da3a0ff554dafe92879311b421
   - enabled: 1
+    path: Assets/Scenes/Classement.unity
+    guid: a16400e4f7bb6164cb092ad6890fb39f
+  - enabled: 1
     path: Assets/Scenes/Credits.unity
     guid: 6c2f7519aac1c974dba19811704dab05
   m_configObjects:
