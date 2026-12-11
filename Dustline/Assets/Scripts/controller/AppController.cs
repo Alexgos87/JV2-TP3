@@ -84,6 +84,9 @@ public class AppController : MonoBehaviour
     public void RestartGame()
     {
         actualLevel = 0;
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        Cursor.lockState = CursorLockMode.None;
         Load("TheChoice");
     }
 }

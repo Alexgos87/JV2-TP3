@@ -83,11 +83,28 @@ public class Player : MonoBehaviour
 
     private void ResetRace()
     {
+        foreach (Checkpoint checkpoint in checkpointsPassed)
+        {
+            checkpoint.ResetForPlayer(this);
+        }
+
         checkpointsPassed.Clear();
         checkpointCross = 0;
         lastCheckpoint.position = spawnPoint.position;
         lastCheckpoint.rotation = spawnPoint.rotation;
         MoveTo(spawnPoint);
+
+        Stopwatch stopwatch = GetComponentInChildren<Stopwatch>();
+        if (stopwatch != null)
+        {
+            stopwatch.ResetTimer();
+            stopwatch.PauseTimer();
+        }
+
+        foreach (FinishLineManager finishLine in FindObjectsOfType<FinishLineManager>())
+        {
+            finishLine.ResetForPlayer(this);
+        }
     }
 
     private void MoveTo(Transform point)

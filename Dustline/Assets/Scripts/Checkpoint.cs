@@ -45,4 +45,12 @@ public class Checkpoint : MonoBehaviour
 
         meshRenderer.enabled = false;
     }
+
+    public void ResetForPlayer(Player player)
+    {
+        if (playersWhoPassed.Remove(player))
+        {
+            UpdateVisibility();
+        }
+    }
 }
