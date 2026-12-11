@@ -2,14 +2,13 @@ using UnityEngine;
 
 public class ButtonController : MonoBehaviour
 {
-
     private AppController appController;
 
     private void Awake()
     {
         appController = Finder.AppController;
     }
-    
+
     public void onButtonLeaveClick()
     {
         appController.Exit();
@@ -18,6 +17,11 @@ public class ButtonController : MonoBehaviour
     public void onButtonStartClick()
     {
         appController.loadTheChoice();
+    }
+
+    public void onButtonReplayClick()
+    {
+        appController.RestartGame();
     }
 
     private void loadFirstLevel()
