@@ -289,9 +289,8 @@ MonoBehaviour:
   camera1: {fileID: 962065952265219474}
   PlayerTwo: {fileID: 4485051896764587539}
   camera2: {fileID: 6083215968692074809}
+  timerTwo: {fileID: 1276368152572618457}
   TowPlayers: 0
-  PlayerSpawnPoint: {x: 0, y: 0, z: 0}
-  PlayerRespawnPoint: {x: 0, y: 0, z: 0}
 --- !u!1 &5825375402732796243
 GameObject:
   m_ObjectHideFlags: 0

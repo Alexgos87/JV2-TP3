@@ -255,6 +255,14 @@ PrefabInstance:
       propertyPath: mode
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2614544245953576983, guid: b1893dd04fd02944f86f646f11811cb7, type: 3}
+      propertyPath: mapIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2614544245953576983, guid: b1893dd04fd02944f86f646f11811cb7, type: 3}
+      propertyPath: checkpointNumberRequired
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 5819957164051728808, guid: b1893dd04fd02944f86f646f11811cb7, type: 3}
       propertyPath: m_LocalPosition.x
       value: -512.1

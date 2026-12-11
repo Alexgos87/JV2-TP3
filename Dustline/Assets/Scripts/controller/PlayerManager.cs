@@ -11,6 +11,7 @@ public class PlayerManager : MonoBehaviour
     [FormerlySerializedAs("PlayerTow")]
     [SerializeField] private GameObject PlayerTwo;
     [SerializeField] private Camera camera2;
+    [SerializeField] private GameObject timerTwo;
 
     [Header("Paramètres")]
     [SerializeField] private bool TowPlayers = false;
@@ -25,6 +26,7 @@ public class PlayerManager : MonoBehaviour
     {
         PlayerOne.SetActive(true);
         PlayerTwo.SetActive(TowPlayers);
+        timerTwo.SetActive(TowPlayers);
         UpdateLayout();
     }
 
