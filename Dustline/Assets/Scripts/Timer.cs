@@ -1,39 +1,54 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 
 public class Stopwatch : MonoBehaviour
 {
-    public TextMeshProUGUI stopwatchText;
-    public bool startOnAwake = true;
+    [SerializeField] private TextMeshProUGUI stopwatchText;
+    [SerializeField] private bool startOnAwake = false;
 
-    private float elapsedTime = 0f;
+    private float elapsedTime;
     private bool isRunning;
 
-    void Start()
+    private void Start()
     {
         isRunning = startOnAwake;
         UpdateDisplay();
     }
 
-    void Update()
+    private void Update()
     {
-        if (!isRunning) return;
+        if (!isRunning)
+        {
+            return;
+        }
 
         elapsedTime += Time.deltaTime;
         UpdateDisplay();
     }
 
-    void UpdateDisplay()
+    private void UpdateDisplay()
     {
+        if (stopwatchText == null)
+        {
+            return;
+        }
+
         int minutes = Mathf.FloorToInt(elapsedTime / 60f);
         int seconds = Mathf.FloorToInt(elapsedTime % 60f);
-        int hundredths = Mathf.FloorToInt((elapsedTime * 100f) % 100f);
+        int hundredths = Mathf.FloorToInt(elapsedTime * 100f % 100f);
+
         stopwatchText.text = $"{minutes:00}:{seconds:00}.{hundredths:00}";
     }
 
-    // Public methods, usable by UI buttons
-    public void StartTimer() => isRunning = true;
-    public void PauseTimer() => isRunning = false;
+    public void StartTimer()
+    {
+        isRunning = true;
+    }
+
+    public void PauseTimer()
+    {
+        isRunning = false;
+    }
 
     public void ResetTimer()
     {
@@ -41,5 +56,8 @@ public class Stopwatch : MonoBehaviour
         UpdateDisplay();
     }
 
-    public float GetTime() => elapsedTime;
+    public float GetTime()
+    {
+        return elapsedTime;
+    }
 }

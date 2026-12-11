@@ -158,4 +158,9 @@ public class Player : MonoBehaviour
     {
         return checkpointCross;
     }
+
+    public PlayerIndex GetPlayerIndex()
+    {
+        return player;
+    }
 }
