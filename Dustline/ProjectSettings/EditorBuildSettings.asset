@@ -21,7 +21,7 @@ EditorBuildSettings:
     path: Assets/Scenes/MapSceneCotiere.unity
     guid: 6d6597b187ae0ae41988bb02ae171d67
   - enabled: 1
-    path: Assets/Scenes/level_1.unity
+    path: Assets/Scenes/ThomasScene.unity
     guid: fa4f05da3a0ff554dafe92879311b421
   - enabled: 1
     path: Assets/Scenes/Classement.unity
