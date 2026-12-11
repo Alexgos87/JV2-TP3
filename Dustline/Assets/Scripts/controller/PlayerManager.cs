@@ -30,6 +30,7 @@ public class PlayerManager : MonoBehaviour
 
     private void Awake()
     {
+        TwoPlayers = Finder.AppController.twoPlayers;
         ConfigurePlayer(PlayerOne, WheelController.PlayerIndex.Player1, Player.PlayerIndex.Player1);
         ConfigurePlayer(PlayerTwo, WheelController.PlayerIndex.Player2, Player.PlayerIndex.Player2);
         camera1.transform.SetParent(null, true);
@@ -99,7 +100,7 @@ public class PlayerManager : MonoBehaviour
 
     private void UpdateLayout()
     {
-        if (TowPlayers)
+        if (TwoPlayers)
         {
             camera1.rect = new Rect(0f, 0f, 0.5f, 1f);
             camera2.rect = new Rect(0.5f, 0f, 0.5f, 1f);
