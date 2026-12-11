@@ -30,27 +30,21 @@ public class WheelController : MonoBehaviour
 
     [Header("Moteur")]
     [SerializeField] private float acceleration = 2000f;
-    [Tooltip("Vitesse max en km/h")]
     [SerializeField] private float maxSpeed = 150f;
-    [Tooltip("Vitesse max en reculant, en km/h")]
     [SerializeField] private float maxReverseSpeed = 30f;
 
     [Header("Freins")]
     [SerializeField] private float brakingForce = 3000f;
-    [Tooltip("Part du freinage sur les roues avant (0.7 = 70 %)")]
     [Range(0f, 1f)]
     [SerializeField] private float frontBrakeBias = 0.7f;
-    [Tooltip("Vitesse (m/s) sous laquelle on considère la voiture arrêtée pour changer de direction")]
     [SerializeField] private float directionChangeSpeed = 0.5f;
 
     [Header("Direction")]
-    [Tooltip("Angle de braquage (axe vertical) selon la vitesse en km/h (axe horizontal)")]
     [SerializeField] private AnimationCurve steeringCurve = new AnimationCurve(
         new Keyframe(0f, 35f),
         new Keyframe(60f, 20f),
         new Keyframe(150f, 8f));
     [SerializeField] private float steerSmoothing = 8f;
-    [Tooltip("Force du contre-braquage automatique (0 = aucun, 1 = complet)")]
     [Range(0f, 1f)]
     [SerializeField] private float countersteer = 1f;
     [SerializeField] private float maxSteerAngle = 60f;
@@ -66,6 +60,9 @@ public class WheelController : MonoBehaviour
     public GameObject tireTrail;
     [SerializeField] private float trailSlip = 0.4f;
     [SerializeField] private float trailHeight = 0.02f;
+
+    [Header("Décélération")]
+    [SerializeField] private float engineBrakingDeceleration = 0.5f;
 
     private Rigidbody rb;
     private float currentSteer = 0f;
@@ -180,6 +177,7 @@ public class WheelController : MonoBehaviour
         float speedKmh = velocity.magnitude * 3.6f;
 
         ApplyBrake(gas, forwardSpeed, handBrake);
+        ApplyEngineBraking(gas, velocity, handBrake);
         ApplyMotor(gas, forwardSpeed, handBrake);
         ApplySteering(steerInput, velocity, speedKmh);
     }
@@ -187,14 +185,18 @@ public class WheelController : MonoBehaviour
     private void ApplyBrake(float gas, float forwardSpeed, bool handBrake)
     {
         float brakeInput = 0f;
-
         if ((gas > 0f && forwardSpeed < -directionChangeSpeed) ||
             (gas < 0f && forwardSpeed > directionChangeSpeed))
         {
             brakeInput = Mathf.Abs(gas);
         }
 
-        if (handBrake) brakeInput = 1f;
+        if (handBrake)
+        {
+            brakeInput = 1f;
+        }
+
+        brakeInput = Mathf.Clamp01(brakeInput);
 
         float front = brakeInput * brakingForce * frontBrakeBias;
         float back = brakeInput * brakingForce * (1f - frontBrakeBias);
@@ -203,6 +205,17 @@ public class WheelController : MonoBehaviour
         frontLeft.brakeTorque = front;
         backRight.brakeTorque = back;
         backLeft.brakeTorque = back;
+    }
+
+    private void ApplyEngineBraking(float gas, Vector3 velocity, bool handBrake)
+    {
+        if (handBrake || Mathf.Abs(gas) > 0.01f)
+        {
+            return;
+        }
+
+        float engineBrakeTorque = -engineBrakingDeceleration * rb.mass;
+        rb.AddForce(transform.forward * engineBrakeTorque);
     }
 
     private void ApplyMotor(float gas, float forwardSpeed, bool handBrake)

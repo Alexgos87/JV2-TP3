@@ -3,22 +3,62 @@ using UnityEngine;
 
 public class FinishLineManager : MonoBehaviour
 {
+    public enum LineMode
+    {
+        StartAndFinish,
+        StartOnly,
+        FinishOnly
+    }
+
+    [SerializeField] private LineMode mode = LineMode.StartAndFinish;
+    [SerializeField] private int mapIndex;
     [SerializeField] private int checkpointNumberRequired;
 
-    private List<Player> playersFinished = new List<Player>();
+    private readonly HashSet<Player> playersStarted = new HashSet<Player>();
+    private readonly HashSet<Player> playersFinished = new HashSet<Player>();
     private bool levelEnding;
 
     private void OnTriggerEnter(Collider other)
     {
         if (levelEnding) return;
-        if (!other.CompareTag("Player")) return;
 
         var player = other.GetComponent<Player>();
         if (player == null) return;
-        if (player.getCheckpointCross() < checkpointNumberRequired) return;
         if (playersFinished.Contains(player)) return;
 
+        var stopwatch = player.GetComponentInChildren<Stopwatch>();
+
+        if (mode != LineMode.FinishOnly && !playersStarted.Contains(player))
+        {
+            playersStarted.Add(player);
+            StartTimer(stopwatch);
+            return;
+        }
+
+        if (mode == LineMode.StartOnly) return;
+        if (player.getCheckpointCross() < checkpointNumberRequired) return;
+
+        Finish(player, stopwatch);
+    }
+
+    private void StartTimer(Stopwatch stopwatch)
+    {
+        if (stopwatch == null) return;
+
+        stopwatch.ResetTimer();
+        stopwatch.StartTimer();
+    }
+
+    private void Finish(Player player, Stopwatch stopwatch)
+    {
         playersFinished.Add(player);
+
+        if (stopwatch != null)
+        {
+            stopwatch.PauseTimer();
+            Finder.RaceTimes.SetTime(mapIndex, stopwatch.GetTime());
+            Debug.Log("Time saved: " + stopwatch.GetTime());
+        }
 
         int playersNeeded = Finder.AppController.twoPlayers ? 2 : 1;
 

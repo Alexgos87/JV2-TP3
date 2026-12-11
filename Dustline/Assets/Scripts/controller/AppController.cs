@@ -80,4 +80,10 @@ public class AppController : MonoBehaviour
         Application.Quit();
 #endif
     }
+
+    public void RestartGame()
+    {
+        actualLevel = 0;
+        Load("TheChoice");
+    }
 }
