@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1214.0977
+      value: -512.1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 173.61
+      value: 10.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 903.76526
+      value: 219.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
       propertyPath: m_LocalRotation.w
@@ -59,6 +59,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2614544245953576983}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3406320272998516251}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7469932367719953402}
   m_SourcePrefab: {fileID: 100100000, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
 --- !u!1 &6597620175606600466 stripped
 GameObject:
@@ -79,3 +85,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FinishLineManager
   checkpointNumberRequired: 0
   nbPlayerCross: 0
+--- !u!114 &3406320272998516251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6597620175606600466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d2d06d5ad645b0418707883c4232385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FinishLineTimer
+  mapIndex: 0
+  mode: 0
+--- !u!65 &7469932367719953402
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6597620175606600466}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 17.01393, y: 5.0563316, z: 3.4425313}
+  m_Center: {x: -0.44134712, y: 2.0281658, z: 0.7236735}
