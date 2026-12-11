@@ -9,6 +9,8 @@ public class AppController : MonoBehaviour
     private static AppController _instance;
     public static AppController Instance => _instance;
     public bool twoPlayers;
+
+    [SerializeField] private string[] levels = { "MapSceneCotiere" };
     public int actualLevel = 0;
 
     private void Awake()
@@ -22,33 +24,34 @@ public class AppController : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-
     private void Start()
     {
         if (!SceneManager.GetSceneByName("intro").isLoaded)
             loadNextLevel();
     }
 
-    private void LoadMainMenu()
+    public void LoadMainMenu()
     {
-        SceneManager.LoadSceneAsync("intro", LoadSceneMode.Single);
+        actualLevel = 0;
+        Load("intro");
     }
 
     public void loadTheChoice()
     {
-      Load("TheChoice");
+        Load("TheChoice");
     }
 
     public void loadNextLevel()
     {
-        actualLevel++;
-        if (actualLevel > 5)
+        if (actualLevel >= levels.Length)
         {
-            Load("Credit");
             actualLevel = 0;
+            Load("Credits");
+            return;
         }
-            
-        Load("MapSceneCotiere");
+
+        Load(levels[actualLevel]);
+        actualLevel++;
     }
 
     public void Load(string sceneName)
@@ -59,17 +62,13 @@ public class AppController : MonoBehaviour
             return;
         }
 
-
         IEnumerator Routine(string sceneName)
         {
             yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
-
         }
 
         StartCoroutine(Routine(sceneName));
     }
-
-
 
     public void Exit()
     {

@@ -1,0 +1,45 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PauseController : MonoBehaviour
+{
+    [SerializeField] private GameObject pauseCanvas;
+    [SerializeField] private InputActionReference pauseAction;
+    
+    public bool isPaused => Time.timeScale == 0;
+
+
+    public void Update()
+    {
+        
+        if (pauseAction.action.triggered)
+        {
+            if (isPaused) Resume();
+            else Pause();
+        }
+        pauseCanvas.SetActive(isPaused);
+    }
+
+    public void Pause()
+    {
+        Time.timeScale = 0;
+        AudioListener.pause = true;
+        Cursor.lockState = CursorLockMode.None;
+    }
+
+    public void Resume()
+    {
+        Time.timeScale = 1;
+        AudioListener.pause = false;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+    
+    public void MainMenu()
+    {
+        Time.timeScale = 1;
+        AudioListener.pause = false;
+        Cursor.lockState = CursorLockMode.None;
+
+        AppController.Instance.LoadMainMenu();
+    }
+}

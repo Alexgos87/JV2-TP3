@@ -1,41 +1,75 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class FinishLineManager : MonoBehaviour
 {
-    [SerializeField] private int checkpointNumberRequired;
-    [SerializeField] private int nbPlayerCross = 0;
-
-    private void Awake()
+    public enum LineMode
     {
-        nbPlayerCross = 0;    
+        StartAndFinish,
+        StartOnly,
+        FinishOnly
     }
+
+    [SerializeField] private LineMode mode = LineMode.StartAndFinish;
+    [SerializeField] private int mapIndex;
+    [SerializeField] private int checkpointNumberRequired;
+
+    private readonly HashSet<Player> playersStarted = new HashSet<Player>();
+    private readonly HashSet<Player> playersFinished = new HashSet<Player>();
+    private bool levelEnding;
 
     private void OnTriggerEnter(Collider other)
     {
-        // collison
-        if (other.CompareTag("Player"))
-        {
-            // comvert in player
-            var player = other.GetComponent<Player>();
+        if (levelEnding) return;
 
-            //look if player has cross enough check point to fini the race
-            if (player.getCheckpointCross() >= checkpointNumberRequired)
-            {
-                // look if it is a tow player race
-                if (Finder.AppController.twoPlayers)
-                {
-                    player.enabled = false;
-                    nbPlayerCross++;
-                    if (nbPlayerCross >= 2)
-                    {
-                        Finder.AppController.twoPlayers = false;
-                    }
-                }
-                else
-                {
-                    Finder.AppController.loadNextLevel();
-                }
-            }
+        var player = other.GetComponent<Player>();
+        if (player == null) return;
+        if (playersFinished.Contains(player)) return;
+
+        var stopwatch = player.GetComponentInChildren<Stopwatch>();
+
+        if (mode != LineMode.FinishOnly && !playersStarted.Contains(player))
+        {
+            playersStarted.Add(player);
+            StartTimer(stopwatch);
+            return;
+        }
+
+        if (mode == LineMode.StartOnly) return;
+        if (player.getCheckpointCross() < checkpointNumberRequired) return;
+
+        Finish(player, stopwatch);
+    }
+
+    private void StartTimer(Stopwatch stopwatch)
+    {
+        if (stopwatch == null) return;
+
+        stopwatch.ResetTimer();
+        stopwatch.StartTimer();
+    }
+
+    private void Finish(Player player, Stopwatch stopwatch)
+    {
+        playersFinished.Add(player);
+
+        if (stopwatch != null)
+        {
+            stopwatch.PauseTimer();
+            Finder.RaceTimes.SetTime(mapIndex, stopwatch.GetTime());
+            Debug.Log("Time saved: " + stopwatch.GetTime());
+        }
+
+        int playersNeeded = Finder.AppController.twoPlayers ? 2 : 1;
+
+        if (playersFinished.Count >= playersNeeded)
+        {
+            levelEnding = true;
+            Finder.AppController.loadNextLevel();
+        }
+        else
+        {
+            player.enabled = false;
         }
     }
 }

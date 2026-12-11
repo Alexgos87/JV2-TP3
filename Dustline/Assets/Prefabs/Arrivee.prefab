@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -512.1
+      value: 1214.0977
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.2
+      value: 173.61
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 219.2
+      value: 903.76526
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
       propertyPath: m_LocalRotation.w
@@ -61,10 +61,7 @@ PrefabInstance:
       addedObject: {fileID: 2614544245953576983}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3406320272998516251}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7469932367719953402}
+      addedObject: {fileID: 4184198778087459659}
   m_SourcePrefab: {fileID: 100100000, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
 --- !u!1 &6597620175606600466 stripped
 GameObject:
@@ -83,23 +80,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e03f0e901e9bf564abcd0d9e3e502bf3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FinishLineManager
-  checkpointNumberRequired: 0
-  nbPlayerCross: 0
---- !u!114 &3406320272998516251
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6597620175606600466}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d2d06d5ad645b0418707883c4232385, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FinishLineTimer
+  mode: 1
   mapIndex: 0
-  mode: 0
---- !u!65 &7469932367719953402
+  checkpointNumberRequired: 0
+--- !u!65 &4184198778087459659
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -118,5 +102,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 17.01393, y: 5.0563316, z: 3.4425313}
-  m_Center: {x: -0.44134712, y: 2.0281658, z: 0.7236735}
+  m_Size: {x: 14.532499, y: 5.909439, z: 1}
+  m_Center: {x: -0.09595299, y: 2.4547195, z: -0.0000022656984}
