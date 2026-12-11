@@ -61,7 +61,7 @@ PrefabInstance:
       addedObject: {fileID: 2614544245953576983}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6834065456392800442}
+      addedObject: {fileID: 4184198778087459659}
   m_SourcePrefab: {fileID: 100100000, guid: f427bd3b0fe639648aac95d3c9a8d4be, type: 3}
 --- !u!1 &6597620175606600466 stripped
 GameObject:
@@ -80,19 +80,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e03f0e901e9bf564abcd0d9e3e502bf3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FinishLineManager
+  mode: 1
+  mapIndex: 0
   checkpointNumberRequired: 0
-  nbPlayerCross: 0
---- !u!114 &6834065456392800442
-MonoBehaviour:
+--- !u!65 &4184198778087459659
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6597620175606600466}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d2d06d5ad645b0418707883c4232385, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FinishLineTimer
-  mapIndex: 0
-  mode: 1
+  serializedVersion: 3
+  m_Size: {x: 14.532499, y: 5.909439, z: 1}
+  m_Center: {x: -0.09595299, y: 2.4547195, z: -0.0000022656984}
