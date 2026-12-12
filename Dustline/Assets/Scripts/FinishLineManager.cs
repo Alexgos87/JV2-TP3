@@ -56,7 +56,10 @@ public class FinishLineManager : MonoBehaviour
         if (stopwatch != null)
         {
             stopwatch.PauseTimer();
-            Finder.RaceTimes.SetTime(mapIndex, stopwatch.GetTime());
+            Finder.RaceTimes.SetTime(
+                mapIndex,
+                player.GetPlayerIndex(),
+                stopwatch.GetTime());
             Debug.Log("Time saved: " + stopwatch.GetTime());
         }
 

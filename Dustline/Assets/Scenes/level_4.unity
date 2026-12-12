@@ -2030,7 +2030,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2614544245953576983, guid: b1893dd04fd02944f86f646f11811cb7, type: 3}
       propertyPath: checkpointNumberRequired
-      value: 13
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2614544245953576983, guid: b1893dd04fd02944f86f646f11811cb7, type: 3}
       propertyPath: mapIndex
