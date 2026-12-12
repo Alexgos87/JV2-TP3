@@ -14,7 +14,7 @@ public class Checkpoint : MonoBehaviour
     [System.Obsolete]
     private void OnTriggerEnter(Collider other)
     {
-        Player car = other.GetComponent<Player>();
+        Player car = other.GetComponentInParent<Player>();
         if (car == null || !car.PassCheckpoint(this))
         {
             return;

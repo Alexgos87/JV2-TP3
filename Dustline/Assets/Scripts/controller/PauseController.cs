@@ -7,49 +7,75 @@ public class PauseController : MonoBehaviour
     [SerializeField] private GameObject pauseCanvas;
     [SerializeField] private InputActionReference pauseAction;
 
+    private InputAction pauseInput;
+    private int lastPauseFrame = -1;
+
     public bool isPaused => Time.timeScale == 0;
 
     private void OnEnable()
     {
-        if (pauseAction != null)
+        pauseInput = pauseAction != null ? pauseAction.action : null;
+        if (pauseInput != null)
         {
-            pauseAction.action.Enable();
+            pauseInput.performed += OnPausePerformed;
+            pauseInput.Enable();
         }
     }
 
     private void OnDisable()
     {
-        if (pauseAction != null)
+        if (pauseInput != null)
         {
-            pauseAction.action.Disable();
+            pauseInput.performed -= OnPausePerformed;
+            pauseInput.Disable();
+            pauseInput = null;
         }
     }
 
-    public void Update()
+    private void Update()
     {
-        if (pauseAction != null && pauseAction.action.triggered)
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null
+            && (keyboard.escapeKey.wasPressedThisFrame || keyboard.pKey.wasPressedThisFrame))
         {
-            if (isPaused) Resume();
-            else Pause();
+            TogglePause();
         }
-        if (pauseCanvas != null)
-        {
-            pauseCanvas.SetActive(isPaused);
-        }
+    }
+
+    private void OnPausePerformed(InputAction.CallbackContext context)
+    {
+        TogglePause();
+    }
+
+    private void TogglePause()
+    {
+        if (lastPauseFrame == Time.frameCount) return;
+        lastPauseFrame = Time.frameCount;
+
+        if (isPaused) Resume();
+        else Pause();
     }
 
     public void Pause()
     {
-        Time.timeScale = 0;
-        AudioListener.pause = true;
-        Cursor.lockState = CursorLockMode.None;
+        SetPaused(true);
     }
 
     public void Resume()
     {
-        Time.timeScale = 1;
-        AudioListener.pause = false;
-        Cursor.lockState = CursorLockMode.Locked;
+        SetPaused(false);
+    }
+
+    private void SetPaused(bool paused)
+    {
+        Time.timeScale = paused ? 0f : 1f;
+        AudioListener.pause = paused;
+        Cursor.lockState = paused ? CursorLockMode.None : CursorLockMode.Locked;
+
+        if (pauseCanvas != null)
+        {
+            pauseCanvas.SetActive(paused);
+        }
     }
 
     public void MainMenu()
@@ -89,9 +115,14 @@ public class PauseController : MonoBehaviour
             Debug.LogError("PauseController : le champ pauseCanvas n'est pas assigné.", this);
         }
 
-        if (pauseAction == null)
+        if (pauseAction == null || pauseAction.action == null)
         {
             Debug.LogError("PauseController : le champ pauseAction n'est pas assigné.", this);
+        }
+
+        if (pauseCanvas != null)
+        {
+            pauseCanvas.SetActive(false);
         }
 
         WirePauseButtons();
