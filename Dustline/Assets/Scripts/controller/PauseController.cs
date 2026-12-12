@@ -8,11 +8,25 @@ public class PauseController : MonoBehaviour
     
     public bool isPaused => Time.timeScale == 0;
 
+    private void OnEnable()
+    {
+        if (pauseAction != null)
+        {
+            pauseAction.action.Enable();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (pauseAction != null)
+        {
+            pauseAction.action.Disable();
+        }
+    }
 
     public void Update()
     {
-        
-        if (pauseAction.action.triggered)
+        if (pauseAction != null && pauseAction.action.triggered)
         {
             if (isPaused) Resume();
             else Pause();
@@ -51,6 +65,11 @@ public class PauseController : MonoBehaviour
         if (pauseCanvas == null)
         {
             Debug.LogError("PauseController : le champ pauseCanvas n'est pas assigné.", this);
+        }
+
+        if (pauseAction == null)
+        {
+            Debug.LogError("PauseController : le champ pauseAction n'est pas assignï¿½.", this);
         }
     }
 }
