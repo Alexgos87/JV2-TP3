@@ -20,9 +20,13 @@ public class PauseController : MonoBehaviour
             ? pauseAction.action
             : InputSystem.actions.FindAction("Pause");
 
-        if (pauseCanvas != null)
-            pauseCanvas.SetActive(false);
+        if (pauseCanvas == null)
+        {
+            Debug.LogError("PauseController : le champ pauseCanvas n'est pas assigné.", this);
+            return;
+        }
 
+        pauseCanvas.SetActive(false);
         WirePauseButtons();
     }
 
@@ -62,7 +66,7 @@ public class PauseController : MonoBehaviour
         AudioListener.pause = false;
         Cursor.lockState = CursorLockMode.Locked;
     }
-    
+
     public void MainMenu()
     {
         Time.timeScale = 1;
@@ -70,17 +74,6 @@ public class PauseController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
 
         AppController.Instance.LoadMainMenu();
-    }
-
-    private void Awake()
-    {
-        if (pauseCanvas == null)
-        {
-            Debug.LogError("PauseController : le champ pauseCanvas n'est pas assigné.", this);
-            return;
-        }
-
-        WirePauseButtons();
     }
 
     private void WirePauseButtons()
@@ -100,6 +93,7 @@ public class PauseController : MonoBehaviour
                     button.onClick.AddListener(MainMenu);
                     break;
 
+            }
         }
     }
 }

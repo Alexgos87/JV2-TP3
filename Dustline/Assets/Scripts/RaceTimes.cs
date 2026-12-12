@@ -7,6 +7,7 @@ public class RaceTimes : MonoBehaviour
     public void SetTime(
         int mapIndex,
         Player.PlayerIndex player,
+        Player.PlayerIndex playerIndex,
         float seconds)
     {
         times[mapIndex, (int)player] = seconds;

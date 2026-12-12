@@ -103,6 +103,7 @@ public class FinishLineTimer : MonoBehaviour
             Finder.RaceTimes.SetTime(
                 mapIndex,
                 player.GetPlayerIndex(),
+                player.GetPlayerIndex(),
                 time);
         }
 
