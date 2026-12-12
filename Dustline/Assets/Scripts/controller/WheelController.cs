@@ -64,6 +64,21 @@ public class WheelController : MonoBehaviour
     private float currentSteer = 0f;
     private WheelCollider[] wheels;
     private TrailRenderer[] trails;
+    private int playerIndex = 1;
+
+    public void SetPlayerIndex(int index)
+    {
+        playerIndex = Mathf.Clamp(index, 1, 2);
+    }
+
+    private InputAction ResolveAction(InputActionReference reference, string playerOneName, string playerTwoName)
+    {
+        if (playerIndex == 1 && reference != null)
+            return reference.action;
+
+        string actionName = playerIndex == 1 ? playerOneName : playerTwoName;
+        return InputSystem.actions.FindAction(actionName);
+    }
 
     private void Awake()
     {
@@ -80,23 +95,27 @@ public class WheelController : MonoBehaviour
 
     private void OnEnable()
     {
-        throttleAction.action.Enable();
-        steerAction.action.Enable();
-        brakeAction.action.Enable();
+        ResolveAction(throttleAction, "Throttle_player1", "Throttle_player2")?.Enable();
+        ResolveAction(steerAction, "Steer_player1", "Steer_player2")?.Enable();
+        ResolveAction(brakeAction, "brake_player1", "brake_player2")?.Enable();
     }
 
     private void OnDisable()
     {
-        throttleAction.action.Disable();
-        steerAction.action.Disable();
-        brakeAction.action.Disable();
+        ResolveAction(throttleAction, "Throttle_player1", "Throttle_player2")?.Disable();
+        ResolveAction(steerAction, "Steer_player1", "Steer_player2")?.Disable();
+        ResolveAction(brakeAction, "brake_player1", "brake_player2")?.Disable();
     }
 
     private void FixedUpdate()
     {
-        float gas = throttleAction.action.ReadValue<float>();
-        float steerInput = steerAction.action.ReadValue<float>();
-        bool handBrake = brakeAction.action.IsPressed();
+        InputAction throttle = ResolveAction(throttleAction, "Throttle_player1", "Throttle_player2");
+        InputAction steer = ResolveAction(steerAction, "Steer_player1", "Steer_player2");
+        InputAction brake = ResolveAction(brakeAction, "brake_player1", "brake_player2");
+
+        float gas = throttle != null ? throttle.ReadValue<float>() : 0f;
+        float steerInput = steer != null ? steer.ReadValue<float>() : 0f;
+        bool handBrake = brake != null && brake.IsPressed();
 
         Vector3 velocity = rb.linearVelocity;
         float forwardSpeed = Vector3.Dot(velocity, transform.forward);

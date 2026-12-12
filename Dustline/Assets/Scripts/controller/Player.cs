@@ -14,6 +14,21 @@ public class Player : MonoBehaviour
     private Transform lastCheckpoint;
     private Transform spawnPoint;
     private HashSet<Checkpoint> checkpointsPassed = new HashSet<Checkpoint>();
+    private int playerIndex = 1;
+
+    public void SetPlayerIndex(int index)
+    {
+        playerIndex = Mathf.Clamp(index, 1, 2);
+    }
+
+    private InputAction ResolveAction(InputActionReference reference, string playerOneName, string playerTwoName)
+    {
+        if (playerIndex == 1 && reference != null)
+            return reference.action;
+
+        string actionName = playerIndex == 1 ? playerOneName : playerTwoName;
+        return InputSystem.actions.FindAction(actionName);
+    }
 
     private void Start()
     {
@@ -31,24 +46,31 @@ public class Player : MonoBehaviour
 
     private void OnEnable()
     {
-        respawnKey.action.Enable();
-        resetKey.action.Enable();
+        InputAction respawn = ResolveAction(respawnKey, "Respawn_player1", "Respawn_player2");
+        InputAction reset = ResolveAction(resetKey, "Replay", "Replay");
+        respawn?.Enable();
+        reset?.Enable();
     }
 
     private void OnDisable()
     {
-        respawnKey.action.Disable();
-        resetKey.action.Disable();
+        InputAction respawn = ResolveAction(respawnKey, "Respawn_player1", "Respawn_player2");
+        InputAction reset = ResolveAction(resetKey, "Replay", "Replay");
+        respawn?.Disable();
+        reset?.Disable();
     }
 
     private void Update()
     {
-        if (respawnKey.action.WasPressedThisFrame())
+        InputAction respawn = ResolveAction(respawnKey, "Respawn_player1", "Respawn_player2");
+        InputAction reset = ResolveAction(resetKey, "Replay", "Replay");
+
+        if (respawn != null && respawn.WasPressedThisFrame())
         {
             ResetPosition();
         }
 
-        if (resetKey.action.WasPressedThisFrame())
+        if (reset != null && reset.WasPressedThisFrame())
         {
             ResetRace();
         }
