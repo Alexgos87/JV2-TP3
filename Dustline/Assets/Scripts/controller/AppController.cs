@@ -69,6 +69,12 @@ public class AppController : MonoBehaviour
             return;
         }
 
+        if (sceneName == "intro" || sceneName == "Credits" || sceneName == "Classement")
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
         IEnumerator Routine(string sceneName)
         {
             yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
