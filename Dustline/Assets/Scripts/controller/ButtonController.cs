@@ -40,4 +40,9 @@ public class ButtonController : MonoBehaviour
         appController.twoPlayers = true;
         loadFirstLevel();
     }
+
+    public void openCredits()
+    {
+        appController.LoadCreditScene();
+    }
 }

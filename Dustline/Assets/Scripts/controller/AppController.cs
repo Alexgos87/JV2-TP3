@@ -38,6 +38,11 @@ public class AppController : MonoBehaviour
         Load("intro");
     }
 
+    public void LoadCreditScene()
+    {
+        Load("Credits");
+    }
+
     public void loadTheChoice()
     {
         Load("TheChoice");
