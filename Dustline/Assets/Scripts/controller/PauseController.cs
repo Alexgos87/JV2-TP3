@@ -7,8 +7,6 @@ public class PauseController : MonoBehaviour
     [SerializeField] private GameObject pauseCanvas;
     [SerializeField] private InputActionReference pauseAction;
 
-    private InputAction pauseInput;
-
     public bool isPaused => Time.timeScale == 0;
 
     private void OnEnable()
@@ -82,10 +80,20 @@ public class PauseController : MonoBehaviour
 
             }
         }
+    }
+
+    private void Awake()
+    {
+        if (pauseCanvas == null)
+        {
+            Debug.LogError("PauseController : le champ pauseCanvas n'est pas assigné.", this);
+        }
 
         if (pauseAction == null)
         {
-            Debug.LogError("PauseController : le champ pauseAction n'est pas assign�.", this);
+            Debug.LogError("PauseController : le champ pauseAction n'est pas assigné.", this);
         }
+
+        WirePauseButtons();
     }
 }
