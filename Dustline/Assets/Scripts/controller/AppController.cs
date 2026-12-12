@@ -53,7 +53,7 @@ public class AppController : MonoBehaviour
         if (actualLevel >= levels.Length)
         {
             actualLevel = 0;
-            Load("Credits");
+            Load("Classement");
             return;
         }
 
