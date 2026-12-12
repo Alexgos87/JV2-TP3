@@ -13,76 +13,50 @@ public class FinishLineTimer : MonoBehaviour
     [SerializeField] private int mapIndex;
     [SerializeField] private LineMode mode = LineMode.StartAndFinish;
 
-    private readonly Dictionary<Player, int> crossings =
-        new Dictionary<Player, int>();
+    private const int FirstCrossing = 1;
+    private const int SecondCrossing = 2;
 
-    private readonly HashSet<Player> playersInsideLine =
-        new HashSet<Player>();
+    private readonly Dictionary<Player, int> crossings = new Dictionary<Player, int>();
+    private readonly HashSet<Player> playersInsideLine = new HashSet<Player>();
 
     private void OnTriggerEnter(Collider other)
     {
         Player player = other.GetComponentInParent<Player>();
-        if (player == null || playersInsideLine.Contains(player))
-        {
-            return;
-        }
-
-        playersInsideLine.Add(player);
+        if (player == null || !playersInsideLine.Add(player)) return;
 
         Stopwatch stopwatch = player.GetComponentInChildren<Stopwatch>();
-        if (stopwatch == null)
-        {
-            Debug.LogWarning(
-                $"Aucun Stopwatch trouvé sur {player.name}.",
-                player);
+        int count = RegisterCrossing(player);
 
-            return;
-        }
-
-        int crossingCount = crossings.ContainsKey(player)
-            ? crossings[player] + 1
-            : 1;
-
-        crossings[player] = crossingCount;
-
-        switch (mode)
-        {
-            case LineMode.StartAndFinish:
-                if (crossingCount == 1)
-                {
-                    StartTimer(stopwatch);
-                }
-                else if (crossingCount == 2)
-                {
-                    StopTimer(player, stopwatch);
-                }
-
-                break;
-
-            case LineMode.StartOnly:
-                if (crossingCount == 1)
-                {
-                    StartTimer(stopwatch);
-                }
-
-                break;
-
-            case LineMode.FinishOnly:
-                if (crossingCount == 1)
-                {
-                    StopTimer(player, stopwatch);
-                }
-
-                break;
-        }
+        if (ShouldStart(count)) StartTimer(stopwatch);
+        else if (ShouldStop(count)) StopTimer(player, stopwatch);
     }
 
     private void OnTriggerExit(Collider other)
     {
         Player player = other.GetComponentInParent<Player>();
-        if (player != null)
+        if (player != null) playersInsideLine.Remove(player);
+    }
+
+    private int RegisterCrossing(Player player)
+    {
+        crossings.TryGetValue(player, out int count);
+        count++;
+        crossings[player] = count;
+        return count;
+    }
+
+    private bool ShouldStart(int count)
+    {
+        return count == FirstCrossing && mode != LineMode.FinishOnly;
+    }
+
+    private bool ShouldStop(int count)
+    {
+        switch (mode)
         {
-            playersInsideLine.Remove(player);
+            case LineMode.StartAndFinish: return count == SecondCrossing;
+            case LineMode.FinishOnly: return count == FirstCrossing;
+            default: return false;
         }
     }
 
@@ -96,18 +70,9 @@ public class FinishLineTimer : MonoBehaviour
     {
         stopwatch.PauseTimer();
 
-        float time = stopwatch.GetTime();
+        if (Finder.RaceTimes == null) return;
 
-        if (Finder.RaceTimes != null)
-        {
-            Finder.RaceTimes.SetTime(
-                mapIndex,
-                player.GetPlayerIndex(),
-                player.GetPlayerIndex(),
-                time);
-        }
-
-        Debug.Log(
-            $"{player.GetPlayerIndex()} a terminé en {time:0.00} secondes.");
+        int index = (int)player.GetPlayerIndex();
+        Finder.RaceTimes.SetTime(mapIndex, (Player.PlayerIndex)index, (Player.PlayerIndex)index, stopwatch.GetTime());
     }
 }

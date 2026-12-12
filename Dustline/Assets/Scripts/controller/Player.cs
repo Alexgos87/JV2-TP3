@@ -28,15 +28,6 @@ public class Player : MonoBehaviour
         playerIndex = Mathf.Clamp(index, 1, 2);
     }
 
-    private InputAction ResolveAction(InputActionReference reference, string playerOneName, string playerTwoName)
-    {
-        if (playerIndex == 1 && reference != null)
-            return reference.action;
-
-        string actionName = playerIndex == 1 ? playerOneName : playerTwoName;
-        return InputSystem.actions.FindAction(actionName);
-    }
-
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -63,14 +54,13 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-        if (GetRespawnAction() != null &&
-            GetRespawnAction().WasPressedThisFrame())
+        if (respawnKey != null &&
+            respawnKey.action.WasPressedThisFrame())
         {
             ResetPosition();
         }
 
-        if (GetResetAction() != null &&
-            GetResetAction().WasPressedThisFrame())
+        if (resetKey != null && resetKey.action.WasPressedThisFrame())
         {
             ResetRace();
         }
@@ -146,47 +136,20 @@ public class Player : MonoBehaviour
         }
     }
 
-    private InputAction GetRespawnAction()
-    {
-        return FindAction(
-            player == PlayerIndex.Player1 ? "Respawn_player1" : "Respawn_player2",
-            respawnKey);
-    }
-
-    private InputAction GetResetAction()
-    {
-        return FindAction("Replay", resetKey);
-    }
-
-    private static InputAction FindAction(string actionName, InputActionReference fallback)
-    {
-        if (fallback != null)
-        {
-            InputActionMap map = fallback.action.actionMap;
-            if (map != null)
-            {
-                InputAction action = map.FindAction(actionName);
-                if (action != null) return action;
-            }
-        }
-
-        return null;
-    }
-
     private void EnableActions()
     {
-        if (GetRespawnAction() != null) GetRespawnAction().Enable();
-        if (GetResetAction() != null) GetResetAction().Enable();
+        if (respawnKey != null) respawnKey.action.Enable();
+        if (resetKey != null) resetKey.action.Enable();
     }
 
     private void DisableActions()
     {
-        if (GetRespawnAction() != null) GetRespawnAction().Disable();
-        if (GetResetAction() != null) GetResetAction().Disable();
+        if (respawnKey != null) respawnKey.action.Disable();
+        if (resetKey != null) resetKey.action.Disable();
     }
 
 
-    public int getCheckpointCross()
+    public int GetCheckpointCross()
     {
         return checkpointCross;
     }

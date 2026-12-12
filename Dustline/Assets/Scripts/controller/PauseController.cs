@@ -13,19 +13,6 @@ public class PauseController : MonoBehaviour
 
     private void Awake()
     {
-        if (pauseCanvas == null)
-            pauseCanvas = GameObject.Find("PauseCanvas");
-
-        pauseInput = pauseAction != null
-            ? pauseAction.action
-            : InputSystem.actions.FindAction("Pause");
-
-        if (pauseCanvas == null)
-        {
-            Debug.LogError("PauseController : le champ pauseCanvas n'est pas assigné.", this);
-            return;
-        }
-
         pauseCanvas.SetActive(false);
         WirePauseButtons();
     }

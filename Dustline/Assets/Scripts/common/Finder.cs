@@ -12,17 +12,6 @@ public static class Finder
             return appController;
         }
     }
-    
-    private static LevelController levelController;
-    public static LevelController LevelController
-    {
-        get
-        {
-            if (levelController == null)
-                levelController = GetWithTag<LevelController>("GameController");
-            return levelController;
-        }
-    }
 
     private static PlayerManager playerManager;
     public static PlayerManager PlayerManager

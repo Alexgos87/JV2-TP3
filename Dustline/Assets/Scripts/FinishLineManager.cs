@@ -36,7 +36,7 @@ public class FinishLineManager : MonoBehaviour
         }
 
         if (mode == LineMode.StartOnly) return;
-        if (player.getCheckpointCross() < checkpointNumberRequired) return;
+        if (player.GetCheckpointCross() < checkpointNumberRequired) return;
 
         Finish(player, stopwatch);
     }
@@ -60,7 +60,6 @@ public class FinishLineManager : MonoBehaviour
                 mapIndex,
                 player.GetPlayerIndex(),
                 player.GetPlayerIndex(), stopwatch.GetTime());
-            Debug.Log("Time saved: " + stopwatch.GetTime());
         }
 
         int playersNeeded = Finder.AppController.twoPlayers ? 2 : 1;
