@@ -68,6 +68,21 @@ public class WheelController : MonoBehaviour
     private float currentSteer = 0f;
     private WheelCollider[] wheels;
     private TrailRenderer[] trails;
+    private int playerIndex = 1;
+
+    public void SetPlayerIndex(int index)
+    {
+        playerIndex = Mathf.Clamp(index, 1, 2);
+    }
+
+    private InputAction ResolveAction(InputActionReference reference, string playerOneName, string playerTwoName)
+    {
+        if (playerIndex == 1 && reference != null)
+            return reference.action;
+
+        string actionName = playerIndex == 1 ? playerOneName : playerTwoName;
+        return InputSystem.actions.FindAction(actionName);
+    }
 
     public void SetPlayer(PlayerIndex playerIndex)
     {

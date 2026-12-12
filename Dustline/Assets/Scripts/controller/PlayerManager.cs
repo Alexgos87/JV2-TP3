@@ -30,6 +30,12 @@ public class PlayerManager : MonoBehaviour
 
     private void Awake()
     {
+        if (PlayerOne != null)
+            camera1 = PlayerOne.GetComponentInChildren<Camera>(true) ?? camera1;
+
+        if (PlayerTwo != null)
+            camera2 = PlayerTwo.GetComponentInChildren<Camera>(true) ?? camera2;
+
         TwoPlayers = Finder.AppController.twoPlayers;
         ConfigurePlayer(PlayerOne, WheelController.PlayerIndex.Player1, Player.PlayerIndex.Player1);
         ConfigurePlayer(PlayerTwo, WheelController.PlayerIndex.Player2, Player.PlayerIndex.Player2);
@@ -100,14 +106,42 @@ public class PlayerManager : MonoBehaviour
 
     private void UpdateLayout()
     {
-        if (TwoPlayers)
+        bool j1 = PlayerOne != null && PlayerOne.activeSelf;
+        bool j2 = PlayerTwo != null && PlayerTwo.activeSelf;
+
+        if (j1 && j2)
         {
-            camera1.rect = new Rect(0f, 0f, 0.5f, 1f);
-            camera2.rect = new Rect(0.5f, 0f, 0.5f, 1f);
+            ConfigureCamera(camera1, true, new Rect(0.5f, 0f, 0.5f, 1f), 0, true);
+            ConfigureCamera(camera2, true, new Rect(0f, 0f, 0.5f, 1f), 1, false);
+        }
+        else if (j2)
+        {
+            ConfigureCamera(camera1, false, default, 0, false);
+            ConfigureCamera(camera2, true, new Rect(0f, 0f, 1f, 1f), 0, true);
+        }
+        else if (j1)
+        {
+            ConfigureCamera(camera2, false, default, 0, false);
+            ConfigureCamera(camera1, true, new Rect(0f, 0f, 1f, 1f), 0, true);
         }
         else
         {
-            camera1.rect = new Rect(0f, 0f, 1f, 1f);
+            ConfigureCamera(camera1, false, default, 0, false);
+            ConfigureCamera(camera2, false, default, 0, false);
         }
+    }
+
+    private static void ConfigureCamera(Camera camera, bool enabled, Rect viewport, int depth, bool audioListenerEnabled)
+    {
+        if (camera == null) return;
+
+        camera.enabled = enabled;
+        camera.rect = viewport;
+        camera.depth = depth;
+        camera.targetDisplay = 0;
+
+        AudioListener audioListener = camera.GetComponent<AudioListener>();
+        if (audioListener != null)
+            audioListener.enabled = enabled && audioListenerEnabled;
     }
 }

@@ -21,6 +21,21 @@ public class Player : MonoBehaviour
     private Transform lastCheckpoint;
     private Transform spawnPoint;
     private HashSet<Checkpoint> checkpointsPassed = new HashSet<Checkpoint>();
+    private int playerIndex = 1;
+
+    public void SetPlayerIndex(int index)
+    {
+        playerIndex = Mathf.Clamp(index, 1, 2);
+    }
+
+    private InputAction ResolveAction(InputActionReference reference, string playerOneName, string playerTwoName)
+    {
+        if (playerIndex == 1 && reference != null)
+            return reference.action;
+
+        string actionName = playerIndex == 1 ? playerOneName : playerTwoName;
+        return InputSystem.actions.FindAction(actionName);
+    }
 
     private void Start()
     {
