@@ -15,10 +15,10 @@ public class PlayerManager : MonoBehaviour
 
     [Header("Camera")]
     [SerializeField] private Vector3 cameraOffset = new Vector3(0f, 3f, -6f);
-    [SerializeField] private float cameraFollowSmoothTime = 0.15f;
+    [SerializeField] private float cameraFollowSmoothTime = 0.35f;
     [SerializeField] private float cameraLookAhead = 4f;
     [SerializeField] private float cameraLookHeight = 1f;
-    [SerializeField] private float cameraRotationSpeed = 8f;
+    [SerializeField] private float cameraRotationSpeed = 5f;
 
     [Header("Param�tres")]
     [SerializeField] private bool TwoPlayers = false;
