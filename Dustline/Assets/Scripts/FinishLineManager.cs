@@ -22,11 +22,18 @@ public class FinishLineManager : MonoBehaviour
     {
         if (levelEnding) return;
 
-        var player = other.GetComponent<Player>();
+        var player = other.GetComponentInParent<Player>();
         if (player == null) return;
         if (playersFinished.Contains(player)) return;
 
         var stopwatch = player.GetComponentInChildren<Stopwatch>();
+        if (stopwatch == null)
+        {
+            Debug.LogError(
+                $"Finish line cannot record a time because {player.name} has no Stopwatch.",
+                player);
+            return;
+        }
 
         if (mode != LineMode.FinishOnly && !playersStarted.Contains(player))
         {
@@ -43,8 +50,6 @@ public class FinishLineManager : MonoBehaviour
 
     private void StartTimer(Stopwatch stopwatch)
     {
-        if (stopwatch == null) return;
-
         stopwatch.ResetTimer();
         stopwatch.StartTimer();
     }
@@ -53,15 +58,12 @@ public class FinishLineManager : MonoBehaviour
     {
         playersFinished.Add(player);
 
-        if (stopwatch != null)
-        {
-            stopwatch.PauseTimer();
-            Finder.RaceTimes.SetTime(
-                mapIndex,
-                player.GetPlayerIndex(),
-                stopwatch.GetTime());
-            Debug.Log("Time saved: " + stopwatch.GetTime());
-        }
+        stopwatch.PauseTimer();
+        Finder.RaceTimes.SetTime(
+            mapIndex,
+            player.GetPlayerIndex(),
+            stopwatch.GetTime());
+        Debug.Log("Time saved: " + stopwatch.GetTime());
 
         int playersNeeded = Finder.AppController.twoPlayers ? 2 : 1;
 
