@@ -21,7 +21,17 @@ public class ClassementController : MonoBehaviour
 
         for (int i = 0; i < player2Texts.Length; i++)
         {
-            player2Texts[i].text = "";
+            if (Finder.AppController.twoPlayers)
+            {
+                float seconds = Finder.RaceTimes.GetTime(
+                    i,
+                    Player.PlayerIndex.Player2);
+                player2Texts[i].text = "Carte " + (i + 1) + " : " + FormatTime(seconds);
+            }
+            else
+            {
+                player2Texts[i].text = "";
+            }
         }
     }
 

@@ -2816,6 +2816,15 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: e18e87e1ee36a6f49b193e548611b2b8, type: 3}
+    - target: {fileID: 2614544245953576983, guid: b1893dd04fd02944f86f646f11811cb7, type: 3}
+      propertyPath: checkpointNumberRequired
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2614544245953576983, guid: b1893dd04fd02944f86f646f11811cb7, type: 3}
+      propertyPath: mapIndex
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5819957164051728808, guid: b1893dd04fd02944f86f646f11811cb7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1204.2
       objectReference: {fileID: 0}
