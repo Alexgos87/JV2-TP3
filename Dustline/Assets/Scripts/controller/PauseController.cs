@@ -1,76 +1,100 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PauseController : MonoBehaviour
 {
     [SerializeField] private GameObject pauseCanvas;
+    [SerializeField] private Button continueButton;
+    [SerializeField] private Button exitButton;
     [SerializeField] private InputActionReference pauseAction;
+    [SerializeField] private string mainMenuSceneName = "intro";
+    [SerializeField] private bool forceOverlayCanvas = true;
 
-    private InputAction pauseInput;
-    private int lastPauseFrame = -1;
+    private int lastToggleFrame = -1;
 
-    public bool isPaused => Time.timeScale == 0;
+    public bool IsPaused { get; private set; }
+
+    private void Awake()
+    {
+        if (pauseCanvas == null)
+        {
+            Debug.LogError("PauseController : pauseCanvas n'est pas assigné.", this);
+            return;
+        }
+
+        if (pauseCanvas == gameObject)
+        {
+            Debug.LogError("PauseController : le script ne doit pas être sur le PauseCanvas lui-même !", this);
+        }
+
+        SetupCanvas();
+        WireButtons();
+        EnsureEventSystem();
+    }
+
+    private void Start()
+    {
+        SetPaused(false);
+    }
 
     private void OnEnable()
     {
-        pauseInput = pauseAction != null ? pauseAction.action : null;
-        if (pauseInput != null)
+        if (pauseAction != null && pauseAction.action != null)
         {
-            pauseInput.performed += OnPausePerformed;
-            pauseInput.Enable();
+            pauseAction.action.performed += OnPausePerformed;
+            pauseAction.action.Enable();
         }
     }
 
     private void OnDisable()
     {
-        if (pauseInput != null)
+        if (pauseAction != null && pauseAction.action != null)
         {
-            pauseInput.performed -= OnPausePerformed;
-            pauseInput.Disable();
-            pauseInput = null;
+            pauseAction.action.performed -= OnPausePerformed;
         }
+    }
+
+    private void OnDestroy()
+    {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
     }
 
     private void Update()
     {
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard != null
-            && (keyboard.escapeKey.wasPressedThisFrame || keyboard.pKey.wasPressedThisFrame))
+        Keyboard kb = Keyboard.current;
+        if (kb != null && (kb.escapeKey.wasPressedThisFrame || kb.pKey.wasPressedThisFrame))
         {
-            TogglePause();
+            Toggle();
         }
     }
 
-    private void OnPausePerformed(InputAction.CallbackContext context)
+    private void OnPausePerformed(InputAction.CallbackContext ctx) => Toggle();
+
+    private void Toggle()
     {
-        TogglePause();
+        if (lastToggleFrame == Time.frameCount) return;
+        lastToggleFrame = Time.frameCount;
+
+        SetPaused(!IsPaused);
     }
 
-    private void TogglePause()
-    {
-        if (lastPauseFrame == Time.frameCount) return;
-        lastPauseFrame = Time.frameCount;
-
-        if (isPaused) Resume();
-        else Pause();
-    }
-
-    public void Pause()
-    {
-        SetPaused(true);
-    }
-
-    public void Resume()
-    {
-        SetPaused(false);
-    }
+    public void Pause() => SetPaused(true);
+    public void Resume() => SetPaused(false);
 
     private void SetPaused(bool paused)
     {
+        IsPaused = paused;
+
         Time.timeScale = paused ? 0f : 1f;
         AudioListener.pause = paused;
+
         Cursor.lockState = paused ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = paused;
 
         if (pauseCanvas != null)
         {
@@ -80,51 +104,90 @@ public class PauseController : MonoBehaviour
 
     public void MainMenu()
     {
-        Time.timeScale = 1;
+        Time.timeScale = 1f;
         AudioListener.pause = false;
         Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
 
-        AppController.Instance.LoadMainMenu();
+        if (AppController.Instance != null)
+        {
+            AppController.Instance.LoadMainMenu();
+        }
+        else
+        {
+            SceneManager.LoadScene(mainMenuSceneName);
+        }
     }
 
-    private void WirePauseButtons()
+    private void SetupCanvas()
     {
-        if (pauseCanvas == null) return;
+        Canvas canvas = pauseCanvas.GetComponent<Canvas>();
+        if (canvas == null) return;
 
-        foreach (Button button in pauseCanvas.GetComponentsInChildren<Button>(true))
+        if (forceOverlayCanvas)
         {
-            switch (button.name)
-            {
-                case "ContinueButton":
-                    button.onClick.RemoveAllListeners();
-                    button.onClick.AddListener(Resume);
-                    break;
-                case "ExitButton":
-                    button.onClick.RemoveAllListeners();
-                    button.onClick.AddListener(MainMenu);
-                    break;
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 100;
+            pauseCanvas.transform.localScale = Vector3.one;
+        }
 
+        if (pauseCanvas.GetComponent<GraphicRaycaster>() == null)
+        {
+            pauseCanvas.AddComponent<GraphicRaycaster>();
+        }
+
+        CanvasGroup group = pauseCanvas.GetComponent<CanvasGroup>();
+        if (group != null)
+        {
+            group.alpha = 1f;
+            group.interactable = true;
+            group.blocksRaycasts = true;
+        }
+    }
+
+    private void WireButtons()
+    {
+        if (continueButton == null || exitButton == null)
+        {
+            foreach (Button b in pauseCanvas.GetComponentsInChildren<Button>(true))
+            {
+                string n = b.name.ToLowerInvariant();
+                if (continueButton == null && (n.Contains("continu") || n.Contains("resume")))
+                    continueButton = b;
+                else if (exitButton == null && (n.Contains("exit") || n.Contains("quit")))
+                    exitButton = b;
             }
         }
+
+        if (continueButton != null)
+        {
+            continueButton.onClick.RemoveListener(Resume);
+            continueButton.onClick.AddListener(Resume);
+        }
+        else Debug.LogWarning("PauseController : bouton Continuer introuvable.", this);
+
+        if (exitButton != null)
+        {
+            exitButton.onClick.RemoveListener(MainMenu);
+            exitButton.onClick.AddListener(MainMenu);
+        }
+        else Debug.LogWarning("PauseController : bouton Quitter introuvable.", this);
     }
 
-    private void Awake()
+    private void EnsureEventSystem()
     {
-        if (pauseCanvas == null)
+        EventSystem es = FindFirstObjectByType<EventSystem>();
+        if (es == null)
         {
-            Debug.LogError("PauseController : le champ pauseCanvas n'est pas assigné.", this);
+            es = new GameObject("EventSystem", typeof(EventSystem)).GetComponent<EventSystem>();
         }
 
-        if (pauseAction == null || pauseAction.action == null)
+        if (es.GetComponent<InputSystemUIInputModule>() == null)
         {
-            Debug.LogError("PauseController : le champ pauseAction n'est pas assigné.", this);
-        }
+            StandaloneInputModule old = es.GetComponent<StandaloneInputModule>();
+            if (old != null) Destroy(old);
 
-        if (pauseCanvas != null)
-        {
-            pauseCanvas.SetActive(false);
+            es.gameObject.AddComponent<InputSystemUIInputModule>();
         }
-
-        WirePauseButtons();
     }
 }
