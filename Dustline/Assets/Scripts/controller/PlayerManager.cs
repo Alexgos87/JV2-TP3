@@ -15,10 +15,10 @@ public class PlayerManager : MonoBehaviour
 
     [Header("Camera")]
     [SerializeField] private Vector3 cameraOffset = new Vector3(0f, 3f, -6f);
-    [SerializeField] private float cameraFollowSmoothTime = 0.15f;
+    [SerializeField] private float cameraFollowSmoothTime = 0.35f;
     [SerializeField] private float cameraLookAhead = 4f;
     [SerializeField] private float cameraLookHeight = 1f;
-    [SerializeField] private float cameraRotationSpeed = 8f;
+    [SerializeField] private float cameraRotationSpeed = 5f;
 
     [Header("Param�tres")]
     [SerializeField] private bool TwoPlayers = false;
@@ -30,6 +30,7 @@ public class PlayerManager : MonoBehaviour
 
     private void Awake()
     {
+        TwoPlayers = Finder.AppController.twoPlayers;
         if (PlayerOne != null)
             camera1 = PlayerOne.GetComponentInChildren<Camera>(true) ?? camera1;
 
@@ -110,6 +111,7 @@ public class PlayerManager : MonoBehaviour
         bool j2 = PlayerTwo != null && PlayerTwo.activeSelf;
 
         if (j1 && j2)
+        if (TwoPlayers)
         {
             ConfigureCamera(camera1, true, new Rect(0.5f, 0f, 0.5f, 1f), 0, true);
             ConfigureCamera(camera2, true, new Rect(0f, 0f, 0.5f, 1f), 1, false);
