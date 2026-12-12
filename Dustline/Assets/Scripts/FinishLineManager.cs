@@ -59,10 +59,7 @@ public class FinishLineManager : MonoBehaviour
         playersFinished.Add(player);
 
         stopwatch.PauseTimer();
-        Finder.RaceTimes.SetTime(
-            mapIndex,
-            player.GetPlayerIndex(),
-            stopwatch.GetTime());
+        Finder.RaceTimes.SetTime(mapIndex,player.GetPlayerIndex(), player.GetPlayerIndex(), stopwatch.GetTime());
         Debug.Log("Time saved: " + stopwatch.GetTime());
 
         int playersNeeded = Finder.AppController.twoPlayers ? 2 : 1;
