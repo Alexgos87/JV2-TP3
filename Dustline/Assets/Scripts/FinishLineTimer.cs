@@ -21,6 +21,12 @@ public class FinishLineTimer : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        // Arrivee prefabs use FinishLineManager as the authoritative handler.
+        if (GetComponent<FinishLineManager>() != null)
+        {
+            return;
+        }
+
         Player player = other.GetComponentInParent<Player>();
         if (player == null || playersInsideLine.Contains(player))
         {
